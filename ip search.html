@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Innovation Partnership Hub — Product Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F7FA;
+    --white: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface2: #EEF1F6;
+    --border: #DDE2EC;
+    --border2: #C8D0E0;
+    --accent: #1A56A4;
+    --accent-light: #E8F0FB;
+    --accent2: #0F7B6C;
+    --accent2-light: #E6F5F2;
+    --accent3: #C0480B;
+    --accent3-light: #FDF0EA;
+    --accent4: #7B4FA6;
+    --accent4-light: #F3EEF9;
+    --text: #1A202C;
+    --text2: #4A5568;
+    --text3: #718096;
+    --text4: #A0AEC0;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.06);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --radius-xs: 5px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--white);
+    border-bottom: 2px solid var(--border);
+    padding: 0 32px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .header-inner {
+    max-width: 1600px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 70px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--accent) 0%, #2D7DD2 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 2px 8px rgba(26,86,164,0.3);
+  }
+
+  .logo-text {
+    font-family: 'Merriweather', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+  }
+
+  .logo-sub {
+    font-size: 11px;
+    color: var(--text3);
+    font-weight: 400;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── SEARCH BAR ── */
+  .search-wrap {
+    flex: 1;
+    position: relative;
+    max-width: 780px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text3);
+    font-size: 18px;
+    pointer-events: none;
+  }
+
+  #main-search {
+    width: 100%;
+    height: 46px;
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: 24px;
+    padding: 0 46px 0 46px;
+    color: var(--text);
+    font-family: 'Lato', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+
+  #main-search::placeholder { color: var(--text4); }
+
+  #main-search:focus {
+    border-color: var(--accent);
+    background: var(--white);
+    box-shadow: 0 0 0 4px rgba(26,86,164,0.1);
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--surface2);
+    border: none;
+    color: var(--text3);
+    cursor: pointer;
+    font-size: 14px;
+    display: none;
+    padding: 3px 7px;
+    border-radius: 50%;
+    line-height: 1;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .search-clear:hover { background: var(--border2); color: var(--text); }
+
+  .header-stats {
+    flex-shrink: 0;
+    display: flex;
+    gap: 10px;
+  }
+
+  .stat-chip {
+    background: var(--accent-light);
+    border: 1px solid #C5D8F5;
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .stat-chip span { font-weight: 900; }
+
+  /* ── LAYOUT ── */
+  .layout {
+    display: flex;
+    flex: 1;
+    max-width: 1600px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 28px 32px;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: 248px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 98px;
+    max-height: calc(100vh - 118px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border2) transparent;
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    padding: 6px 0 12px;
+  }
+
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+  .filter-section { padding: 14px 16px 6px; }
+
+  .filter-label {
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 8px;
+    padding: 0 2px;
+  }
+
+  .filter-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: none;
+    border: none;
+    border-radius: var(--radius-xs);
+    padding: 7px 10px;
+    font-family: 'Lato', sans-serif;
+    font-size: 13.5px;
+    color: var(--text2);
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s, color 0.15s;
+    gap: 8px;
+  }
+
+  .filter-btn:hover { background: var(--surface2); color: var(--text); }
+
+  .filter-btn.active {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .filter-btn .badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text3);
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 1px 8px;
+    flex-shrink: 0;
+    min-width: 28px;
+    text-align: center;
+  }
+
+  .filter-btn.active .badge {
+    background: var(--accent);
+    color: var(--white);
+  }
+
+  .filter-btn .fname {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .filter-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 8px 16px;
+  }
+
+  .clear-filters {
+    display: none;
+    margin: 8px 16px 0;
+    width: calc(100% - 32px);
+    background: none;
+    border: 1.5px solid var(--border2);
+    border-radius: var(--radius-xs);
+    padding: 7px;
+    color: var(--text3);
+    font-family: 'Lato', sans-serif;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-weight: 700;
+  }
+
+  .clear-filters:hover {
+    border-color: var(--accent3);
+    color: var(--accent3);
+    background: var(--accent3-light);
+  }
+
+  /* ── MAIN CONTENT ── */
+  .content { flex: 1; min-width: 0; }
+
+  .active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .af-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--accent-light);
+    border: 1.5px solid #C5D8F5;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .af-tag button {
+    background: none;
+    border: none;
+    color: var(--accent);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1;
+    padding: 0;
+    opacity: 0.6;
+    transition: opacity 0.15s;
+  }
+
+  .af-tag button:hover { opacity: 1; }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .result-count {
+    font-size: 14px;
+    color: var(--text2);
+    font-weight: 400;
+  }
+
+  .result-count strong { color: var(--text); font-weight: 900; font-size: 16px; }
+
+  .view-toggle {
+    display: flex;
+    gap: 4px;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-xs);
+    padding: 3px;
+  }
+
+  .view-btn {
+    background: none;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text3);
+    transition: all 0.15s;
+    font-family: 'Lato', sans-serif;
+  }
+
+  .view-btn.active {
+    background: var(--accent);
+    color: var(--white);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* ── GRID ── */
+  .grid { display: grid; gap: 16px; }
+  .grid.grid-3 { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+  .grid.grid-1 { grid-template-columns: 1fr; }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-top: 4px solid var(--card-top, #1A56A4);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    transition: box-shadow 0.2s, transform 0.15s, border-color 0.2s;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+    border-color: var(--border2);
+    border-top-color: var(--card-top, #1A56A4);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    font-family: 'Merriweather', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .card-title mark {
+    background: #FFF3CD;
+    color: #7B5E00;
+    border-radius: 3px;
+    padding: 0 2px;
+  }
+
+  .sheet-badge {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    padding: 4px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+
+  .sb-fi  { background: var(--accent-light);  color: var(--accent);  }
+  .sb-rtd { background: var(--accent2-light); color: var(--accent2); }
+  .sb-rte { background: var(--accent3-light); color: var(--accent3); }
+  .sb-rtc { background: var(--accent4-light); color: var(--accent4); }
+
+  .card-category {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text3);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .card-category::before {
+    content: '';
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--text4);
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+    margin-bottom: 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-desc mark {
+    background: #FFF3CD;
+    color: #7B5E00;
+    border-radius: 3px;
+    padding: 0 2px;
+  }
+
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .meta-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    padding: 4px 9px;
+    border-radius: var(--radius-xs);
+    background: var(--surface2);
+    color: var(--text2);
+    border: 1px solid var(--border);
+    font-weight: 400;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    gap: 8px;
+  }
+
+  .card-institute {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    flex: 1;
+  }
+
+  .card-institute span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .card-link {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--white);
+    background: var(--accent);
+    text-decoration: none;
+    padding: 5px 12px;
+    border-radius: 20px;
+    transition: background 0.15s, transform 0.1s;
+    white-space: nowrap;
+  }
+
+  .card-link:hover { background: #1344A0; transform: scale(1.02); }
+
+  /* ── LIST ROW ── */
+  .list-header {
+    display: grid;
+    grid-template-columns: 1fr 130px 160px 120px 60px;
+    gap: 16px;
+    padding: 8px 20px;
+    margin-bottom: 6px;
+  }
+
+  .list-header-cell {
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text3);
+  }
+
+  .list-row {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 15px 20px;
+    display: grid;
+    grid-template-columns: 1fr 130px 160px 120px 60px;
+    gap: 16px;
+    align-items: center;
+    transition: box-shadow 0.15s, border-color 0.15s;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 8px;
+  }
+
+  .list-row:hover {
+    box-shadow: var(--shadow);
+    border-color: var(--accent);
+  }
+
+  .list-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.35;
+  }
+
+  .list-title mark { background: #FFF3CD; color: #7B5E00; border-radius: 3px; padding: 0 2px; }
+  .list-sub { font-size: 11.5px; color: var(--text3); margin-top: 3px; font-weight: 400; }
+  .list-col { font-size: 12.5px; color: var(--text2); font-weight: 400; }
+
+  /* ── EMPTY ── */
+  .empty {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--text3);
+  }
+
+  .empty-icon { font-size: 48px; margin-bottom: 16px; }
+  .empty h3 { font-size: 18px; color: var(--text2); font-weight: 700; margin-bottom: 8px; }
+  .empty p { font-size: 14px; line-height: 1.7; color: var(--text3); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,30,60,0.5);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 700px;
+    max-height: 88vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .modal-header {
+    padding: 24px 28px 20px;
+    border-bottom: 1.5px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--white);
+    border-radius: 16px 16px 0 0;
+    z-index: 1;
+  }
+
+  .modal-close {
+    float: right;
+    background: var(--surface2);
+    border: none;
+    color: var(--text3);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px 10px;
+    border-radius: 50%;
+    line-height: 1;
+    transition: background 0.15s, color 0.15s;
+    font-weight: 700;
+  }
+
+  .modal-close:hover { background: var(--border2); color: var(--text); }
+
+  .modal-title {
+    font-family: 'Merriweather', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+    margin-right: 40px;
+    margin-top: 10px;
+  }
+
+  .modal-body { padding: 24px 28px; }
+
+  .detail-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+
+  .detail-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .detail-key {
+    font-size: 10.5px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text3);
+    width: 130px;
+    flex-shrink: 0;
+    padding-top: 3px;
+  }
+
+  .detail-val {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.65;
+    flex: 1;
+  }
+
+  .detail-val a { color: var(--accent); text-decoration: none; font-weight: 700; }
+  .detail-val a:hover { text-decoration: underline; }
+
+  /* Scrollbar */
+  * { scrollbar-width: thin; scrollbar-color: var(--border2) transparent; }
+  *::-webkit-scrollbar { width: 6px; }
+  *::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">🔬</div>
+      <div>
+        <div class="logo-text">Innovation Partnership Hub</div>
+        <div class="logo-sub">Product Intelligence Search</div>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="main-search" placeholder="Search by product name, description, target group, institute, category…" autocomplete="off" spellcheck="false">
+      <button class="search-clear" id="search-clear" title="Clear">✕</button>
+    </div>
+    <div class="header-stats">
+      <div class="stat-chip">Total: <span id="total-count">290</span></div>
+      <div class="stat-chip">Showing: <span id="showing-count">290</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar">
+
+    <div class="filter-section">
+      <div class="filter-label">Product Type</div>
+      <button class="filter-btn active" data-filter="sheet" data-value="all">
+        <span class="fname">All Types</span><span class="badge" id="b-all">290</span>
+      </button>
+      <button class="filter-btn" data-filter="sheet" data-value="Functional Ingredients and tech">
+        <span class="fname">🧪 Func. Ingredients</span><span class="badge" id="b-fi">—</span>
+      </button>
+      <button class="filter-btn" data-filter="sheet" data-value="RTD & Beverages">
+        <span class="fname">🥤 RTD &amp; Beverages</span><span class="badge" id="b-rtd">—</span>
+      </button>
+      <button class="filter-btn" data-filter="sheet" data-value="RTE">
+        <span class="fname">🍱 Ready-to-Eat</span><span class="badge" id="b-rte">—</span>
+      </button>
+      <button class="filter-btn" data-filter="sheet" data-value="RTC">
+        <span class="fname">🫕 Ready-to-Cook</span><span class="badge" id="b-rtc">—</span>
+      </button>
+    </div>
+
+    <div class="filter-divider"></div>
+
+    <div class="filter-section">
+      <div class="filter-label">Institute</div>
+      <div id="inst-filters"></div>
+    </div>
+
+    <div class="filter-divider"></div>
+
+    <div class="filter-section">
+      <div class="filter-label">Category <span style="font-size:9px;letter-spacing:.3px;text-transform:none;font-weight:400;">(A–Z)</span></div>
+      <div id="cat-filters"></div>
+    </div>
+
+    <button class="clear-filters" id="clear-all">✕ Clear all filters</button>
+
+  </nav>
+
+  <main class="content">
+    <div class="active-filters" id="active-filters"></div>
+    <div class="toolbar">
+      <div class="result-count"><strong id="result-num">290</strong> products found</div>
+      <div class="view-toggle">
+        <button class="view-btn active" id="view-grid">⊞ Grid</button>
+        <button class="view-btn" id="view-list">☰ List</button>
+      </div>
+    </div>
+    <div class="grid grid-3" id="results"></div>
+  </main>
+</div>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div id="modal-badges"></div>
+      <div class="modal-title" id="modal-title"></div>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+const DATA = [{"id":0,"product":"Exploration of nutritional potential of unripe papaya (Carica papaya L.) powder in traditional Indian foods","category":"Functional Ingredients","sheet":"Functional Ingredients and tech","description":"Unripe papaya powder contained significant amounts of dietary fiber (24.00 g/100 g), potassium (514.50 mg/100 g), vitamin C (35.00 mg/100 g), total phenols (278.95 mg GAE/100 g), and flavonoids (336.15 mg QE/100 g), with an antioxidant activity of 26.44%. unripe papaya powder and evaluate its potential as a functional ingredient in traditional Indian foods such as chapatti, mathi, and besan chilla.  Textural analysis revealed that supplemented products were softer than controls. Nutritional analysis showed a significant (p<0.05) increase in nutrient quality.","target":"to deliver dietary fiber, potassium, bioactive compounds, and antioxidants","tg":"metabolic disorders","institute":"PAU","personnel":"Kaur P, Singla N, Rehal J and Gupta M (2025)","link":"96-Pushpinder-Kaur-959-969.pdf","normInst":"PAU"},{"id":1,"product":"Dehydrated drumstick powder","category":"Functional Ingredients","sheet":"Functional Ingredients and tech","description":"richest source of glutamic acid, used as flavouring agent, thickening agent","target":"Nutrient enrichment (source of glutamic acid): Protein metabolism, gut health (fuel source for intestinal cells), cognitive support- precursor of glutamate (a neurotransmitter), natural flavor enhancement","tg":"children and adolescents, elderly individuals","institute":"CSIR-CFTRI","personnel":"Dehydrated drumstick powder","link":"","normInst":"CSIR-CFTRI"},{"id":2,"product":"Preparation of radical scavenging conserve from tea leaves","category":"Functional Ingredients","sheet":"Functional Ingredients and tech","description":"polyphenols","target":"Antioxidant support, reduction of oxidative stress","tg":"elderly individuals, adults at risk of chronic diseases","institute":"CSIR-CFTRI","personnel":"Preparation of radical scavenging conserve from tea leaves","link":"","normInst":"CSIR-CFTRI"},{"id":3,"product":"Nanocurcumin","category":"Functional Ingredients","sheet":"Functional Ingredients and tech","description":"data unavailable","target":"Anti-inflammatory and antioxidant support","tg":"Adults with inflammatory conditions, elderly individuals","institute":"ICMR -  NIN","personnel":"","link":"","normInst":"ICMR-NIN"},{"id":4,"product":"Curcumin-Fortified Milk Cream Powder","category":"Functional Ingredients","sheet":"Functional Ingredients and tech","description":"A spray-dried milk cream powder fortified with nano-encapsulated curcumin","target":"Antioxidant and anti-inflammatory support","tg":"children, adults, elderly individuals","institute":"NIFTEMK","personnel":"PI: Dr. Prarabdh Badgujar & Mr. Gajendar Azad","link":"a licensable technology","normInst":"NIFTEMK"},{"id":5,"product":"Application of bioavailable curcuminoids on selected food products","category":"Functional Ingredients","sheet":"Functional Ingredients and tech","description":"Two forms of curcuminoids namely BioTurCuSol TM-15 and BioTurCuSol TM-20  incorporated in the food products like bread, bun, muffins, cookies and pasta,beverages (Mango RTS), Jam, Jelly and tomato sauce and candy","target":"Anti-inflammatory and antioxidant support","tg":"Adults, elderly individuals, children","institute":"NIFTEMT","personnel":"Dr. M. Durgadevi","link":"pg no 35","normInst":"NIFTEMT"},{"id":6,"product":"Effect of thermal processing on proximate composition and antioxidant activity in Indian edible brown seaweed sargassum wightii and development of nutraceuticals and functional food from it","category":"Functional Ingredients","sheet":"Functional Ingredients and tech","description":"","target":"Antioxidant support, metabolic health","tg":"Adults, elderly individuals, children","institute":"NIFTEMK","personnel":"Dr. Prarabdh Badgujar","link":"","normInst":"NIFTEMK"},{"id":7,"product":"Development of Functional Food Products from Mycelium of Medicinal Mushrooms","category":"Functional Ingredients","sheet":"Functional Ingredients and tech","description":"","target":"Immune support, antioxidant nutrition","tg":"Elderly individuals, health-conscious consumers, functional food users","institute":"IIT, KGP","personnel":"H.N.Mishra","link":"Completed project","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":8,"product":"Development of 4D-printed nano-functionalized dairy protein composites for pH-responsive controlled release of pomegranate peel polyphenols","category":"Functional Ingredients","sheet":"Functional Ingredients and tech","description":"","target":"Antioxidant delivery with dairy protein","tg":"General population","institute":"IIT, KGP","personnel":"Ronit Mandal","link":"","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":9,"product":"Exploration of nutritional potential of unripe papaya (Carica papaya L.) powder in traditional Indian foods","category":"Functional Ingredients","sheet":"Functional Ingredients and tech","description":"Unripe papaya powder contained significant amounts of dietary fiber (24.00 g/100 g), potassium (514.50 mg/100 g), vitamin C (35.00 mg/100 g), total phenols (278.95 mg GAE/100 g), and flavonoids (336.15 mg QE/100 g), with an antioxidant activity of 26.44%. unripe papaya powder and evaluate its potential as a functional ingredient in traditional Indian foods such as chapatti, mathi, and besan chilla.  Textural analysis revealed that supplemented products were softer than controls. Nutritional analysis showed a significant (p<0.05) increase in dietary fiber, potassium, bioactive compounds, and antioxidant activity.  unripe papaya powder can be a functional ingredient in diet based interventions for metabolic disorders such as diabetes, obesity, and cardiovascular diseases.","target":"Dietary fiber enrichment, digestive health","tg":"General population, individuals with gut health concerns, children, elderly individuals, health-conscious consumers","institute":"PAU","personnel":"Kaur P, Singla N, Rehal J and Gupta M (2025)","link":"96-Pushpinder-Kaur-959-969.pdf","normInst":"PAU"},{"id":10,"product":"Conventional and non-conventional approaches for the extraction of rosehip phytocompounds and its bioactive, structural and antimicrobial characterization.","category":"Functional Ingredients","sheet":"Functional Ingredients and tech","description":"","target":"Antioxidant support, immune health, antimicrobial protection","tg":"General population","institute":"PAU","personnel":"Saini, A., Kumar, V., Kaur, R., Kumar, S., Gautam, N. and Janghu, S. (2024).","link":"Conventional and non-conventional approaches for the extraction of rosehip phytocompounds and its bioactive, structural and antimicrobial characterization | Journal of Food Measurement and Characterization | Springer Nature Link","normInst":"PAU"},{"id":11,"product":"Potential Cocoa Butter Substitute Derived from Mango Seed Kernel.","category":"Functional Ingredients","sheet":"Functional Ingredients and tech","description":"","target":"Healthier fat alternatives, functional food formulation","tg":"General population","institute":"NABI","personnel":"Kaur G, Kaur D, Kansal SK, Garg M, Krishania M (2022)","link":"Potential cocoa butter substitute derived from mango seed kernel - ScienceDirect","normInst":"NABI"},{"id":12,"product":"Development of Biofortified Palmyra Based Health Mix for Nutritional Enhancement","category":"Functional Ingredients","sheet":"Functional Ingredients and tech","description":"data unavailable specific to this","target":"Micronutrient enrichment, nutritional enhancement","tg":"General population","institute":"NIFTEMT","personnel":"Dr. N. Baskaran - PI\nDr. S. Vignesh - Co-PI\nDr. V. Chandrasekar - Co-Pi","link":"","normInst":"NIFTEMT"},{"id":13,"product":"Integration of millets and their derivatives with Dairy and Non dairy food matrices for improved functionality(consortium mode)","category":"Functional Ingredients","sheet":"Functional Ingredients and tech","description":"data unavailable","target":"improved nutrient delivery","tg":"General population","institute":"NIFTEMT","personnel":"Dr.R.Vidyalakshmi\nDr.V.Hema","link":"GAP-043--Development of diversified millet products-DrHema.pdf","normInst":"NIFTEMT"},{"id":14,"product":"Development of diversified millet products","category":"Functional Ingredients","sheet":"Functional Ingredients and tech","description":"","target":"improved nutrient delivery","tg":"General population","institute":"NIFTEMT","personnel":"Dr. V. Hema(PI)\nDr. V. R. Sinija (Co-PI)","link":"","normInst":"NIFTEMT"},{"id":15,"product":"Development of millet based convenient products","category":"Functional Ingredients","sheet":"Functional Ingredients and tech","description":"","target":"improved nutrient delivery","tg":"General population","institute":"NIFTEMT","personnel":"Dr. V. Hema\nDr. V. R. Sinija","link":"Sponsored Research Project (SRP)","normInst":"NIFTEMT"},{"id":16,"product":"Development of functional food using underutilized cereals and millets.","category":"Functional Ingredients","sheet":"Functional Ingredients and tech","description":"","target":"improved nutrient delivery","tg":"General population","institute":"NIFTEMK","personnel":"Dr. Rakhi singh","link":"","normInst":"NIFTEMK"},{"id":17,"product":"Millet & multigrain products","category":"Functional Ingredients","sheet":"Functional Ingredients and tech","description":"","target":"improved nutrient delivery","tg":"General population","institute":"NIFTEMK","personnel":"Dr. Komal Chauhan","link":"","normInst":"NIFTEMK"},{"id":18,"product":"Development of cereal/millet based functional food for adolescent children.","category":"Functional Ingredients","sheet":"Functional Ingredients and tech","description":"","target":"improved nutrient delivery","tg":"Children/ adolescents specific","institute":"NIFTEMK","personnel":"Dr. Rakhi Singh, Er. S. Thangalakshmi, Dr. Barjinder Pal","link":"","normInst":"NIFTEMK"},{"id":19,"product":"Reviving cultural superfood: Co-designing millet-based interventions to address triple burden of malnutrition among adolescents","category":"Functional Ingredients","sheet":"Functional Ingredients and tech","description":"","target":"improved nutrient delivery","tg":"Children/ adolescents specific","institute":"Seed Grants - ICNSM – Interdisciplinary Centre for Nutrition Science and Medicine | IISc","personnel":"PIs: Archana Siddhiah (IISc) and Sara Folta (Tufts)","link":"","normInst":"IISc / ICNSM"},{"id":20,"product":"Characterization of extruded products from millets-legumes in combinations.","category":"Functional Ingredients","sheet":"Functional Ingredients and tech","description":"","target":"improved nutrient delivery","tg":"General population","institute":"PAU","personnel":"Kaur, J., Singh, B., Singh, A., Sharma, S. and Singh, B. (2020).","link":"(PDF) Characterization of extruded products from millets- legumes in combinations","normInst":"PAU"},{"id":21,"product":"Parboiled rice and selected extruded products","category":"Functional Ingredients","sheet":"Functional Ingredients and tech","description":"engineered grains made from bunhusked rice grain and fortified with micronutriens (Fe, B12, Folic acid), further trials to incorporate microcrystalline cellulose into this to modify texture & to lower GI","target":"Diabetes specific+Micronutrient enriched","tg":"Children, adolescents, women of reproductive age, pregnant and lactating women, and other populations at risk of iron, folate, and vitamin B12 deficiencies. persons with metabolic disorders","institute":"IIT, KGP","personnel":"PI: H.N Mishra & MILLTEC MACHINERY PRIVATE LIMITED","link":"","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":22,"product":"Value Added Products From Traditional Rice","category":"Functional Ingredients","sheet":"Functional Ingredients and tech","description":"","target":"improved nutrient delivery","tg":"General population","institute":"NIFTEMT","personnel":"Dr. S. Bhuvana - PI\nDr. R. Meenatchi - Co-PI","link":"Sponsored Research Project (SRP)","normInst":"NIFTEMT"},{"id":23,"product":"3D printing of rice starch incorporated peanut protein isolate paste: Rheological characterization and simulation of flow properties","category":"Functional Ingredients","sheet":"Functional Ingredients and tech","description":"","target":"Plant based High-protein","tg":"Elderly, dysphagia patients, children, undernourished individuals, health-conscious consumers","institute":"IIT, KGP","personnel":"Jayeeta Mitra","link":"Published paper","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":24,"product":"EPS (exopolysaccharide) producing culture for preparation of low-fat dahi","category":"Low fat Category","sheet":"Functional Ingredients and tech","description":"","target":"Low-fat dairy consumption, reduced calorie intake","tg":"Weight-conscious consumers, individuals with obesity/overweight, cardiovascular risk groups, general consumers seeking healthier dairy options","institute":"NDRI, Dairy Microbiology","personnel":"Pradip V. Behare, Surajit Mandal and Sudhir Kumar Tomar","link":"","normInst":"NDRI / ICAR-NDRI"},{"id":25,"product":"Protein isolate from defatted moringa seed meal flour","category":"High Proetin category","sheet":"Functional Ingredients and tech","description":"The protein isolate contains all constituent moringa seed proteins (6.5, 14, and 29 kDa subunits) and has a true protein content of at least 90%, preferably up to 100% (dry basis), with a yield of 49–52% of the available protein.","target":"Plant based High-protein","tg":"Children, adolescents, vegetarians/vegans, undernourished individuals, health-conscious consumers","institute":"CSIR-CFTRI","personnel":"Moringa oleifera Lam. seed proteins: Extraction, preparation of protein hydrolysates, bioactivities, functional food properties, and industrial application - ScienceDirect","link":"","normInst":"CSIR-CFTRI"},{"id":26,"product":"Dehydration of Oyster Mushroom","category":"High Proetin category","sheet":"Functional Ingredients and tech","description":"For making health foods, As a food flavouring in noodles and pasta products","target":"Protein enrichment, immune support, antioxidant nutrition, heart health","tg":"Vegetarians/vegans, elderly individuals","institute":"CSIR-CFTRI","personnel":"Dehydration of Oyster Mushroom","link":"","normInst":"CSIR-CFTRI"},{"id":27,"product":"Sesame based nutritious supplement","category":"High Proetin category","sheet":"Functional Ingredients and tech","description":"having all the essential amino acids and all the essential fatty acids, and the product having therapeutic value. can also be used as an adjunct with bread, dosa or pan cakes,  Idli, rusk, biscuits and chapathis. It is a calorie dense food, having good quality protein, required by growing children.","target":"Protein-energy nutrition, growth and development, essential amino acid and fatty acid supplementation","tg":"Growing children, adolescents, undernourished individuals, pregnant and lactating women","institute":"CSIR-CFTRI","personnel":"Sesame based nutritious supplement","link":"","normInst":"CSIR-CFTRI"},{"id":28,"product":"Full fat Soya Flour: Edible","category":"High Proetin category","sheet":"Functional Ingredients and tech","description":"","target":"Protein enrichment, heart health, plant-based nutrition","tg":"Children, adolescents, vegetarians/vegans, undernourished individuals","institute":"CSIR-CFTRI","personnel":"Full fat Soya Flour: Edible","link":"","normInst":"CSIR-CFTRI"},{"id":29,"product":"Bland soy protein concentrate","category":"High Proetin category","sheet":"Functional Ingredients and tech","description":"","target":"Plant based High-protein","tg":"Children, adolescents, vegetarians/vegans, undernourished individuals, health-conscious consumers","institute":"CSIR-CFTRI","personnel":"Bland soy protein concentrate","link":"","normInst":"CSIR-CFTRI"},{"id":30,"product":"Development of Indian perilla seed (Perilla frutescens) oil meal based proteins and their incorporation in cereals based food products","category":"High Proetin category","sheet":"Functional Ingredients and tech","description":"","target":"Plant based High-protein","tg":"Children, adolescents, vegetarians/vegans, undernourished individuals, health-conscious consumers","institute":"NIFTEMK","personnel":"Dr. Rajni Chopra, Dr. Rakhi Singh","link":"","normInst":"NIFTEMK"},{"id":31,"product":"Utilisation of aquatic fern (Azolla sp.) powder for supplementing semolina pasta: quality characteristics of produced pasta.","category":"High Proetin category","sheet":"Functional Ingredients and tech","description":"a non-conventional protein source to supplement semolina pasta,","target":"Vegan High-protein","tg":"Children, adolescents, vegetarians/vegans, undernourished individuals, health-conscious consumers","institute":"PAU","personnel":"Kaur, A., Singh, A. Gupta, A. Surasani, V.K.R. and Dhaliwal, S.S. (2024).","link":"Utilisation of aquatic fern (Azolla sp.) powder for supplementing semolina pasta: quality characteristics of produced pasta | International Journal of Food Science and Technology | Oxford Academic","normInst":"PAU"},{"id":32,"product":"Studies on effect of extrusion processing induced changes on quality characteristics of milk protein-maize composite based extrudates","category":"High Proetin category","sheet":"Functional Ingredients and tech","description":"","target":"Protein enrichment","tg":"Children, adolescents, athletes, undernourished individuals","institute":"NDRI","personnel":"","link":"6-2-469-791.pdf","normInst":"NDRI / ICAR-NDRI"},{"id":33,"product":"Oleaginous fungi for gamma linolenic acid, arachidonic acid and its derivatives such as EPA and DHA","category":"Healthy fat enrichment","sheet":"Functional Ingredients and tech","description":"M. alpina CFR-GV15: Mortierella is one type of Oleaginous fungus, it (M. alpina) produces PUFAs such as gamma linolenic acid (GLA) and arachidonic acid (AA) under normal growth conditions, and under stress conditions it produces EPA and DHA in its mycelial biomass. It also produces linolenic acid (LA), gamma-linolenic acid (GLA), and dihomo-gamma-linolenic acid (DGLA), and in smaller amounts EPA and DHA.  Throughh stress engineering ω-6 (GLA and AA) → ω-3 (EPA and DHA). Fungal production offers a vegan, fish-free, scalable, and consistent source of these critical fatty acids","target":"Omega-3 and PUFA enrichment, cardiovascular health, brain health, anti-inflammatory nutrition","tg":"Vegetarians/vegans, elderly individuals, individuals with cardiovascular risk, health-conscious consumer","institute":"CSIR-CFTRI","personnel":"https://doi.org/10.1155/2014/657414","link":"","normInst":"CSIR-CFTRI"},{"id":34,"product":"Fat powder","category":"Healthy fat enrichment","sheet":"Functional Ingredients and tech","description":"omega-3 and PUFA rich fat/ oil powders","target":"Omega-3 and PUFA enrichment, cardiovascular health, brain health, anti-inflammatory nutrition","tg":"Vegetarians/vegans, elderly individuals, individuals with cardiovascular risk, health-conscious consumer","institute":"CSIR-CFTRI","personnel":"Fat powder","link":"","normInst":"CSIR-CFTRI"},{"id":35,"product":"Diacylglycerol (DAG Oil)/ Slim oils","category":"Healthy fat enrichment","sheet":"Functional Ingredients and tech","description":"they do not accumulate in the body and maintain one’s body stature. made from Rice bran oil and / or Sunflower oil","target":"Weight management, healthy lipid metabolism, cardiovascular health","tg":"Overweight/obese individuals, adults with cardiovascular risk","institute":"CSIR-CFTRI","personnel":"DAG OIL for salad/Spread","link":"","normInst":"CSIR-CFTRI"},{"id":36,"product":"Microencapsulation of Synergistic Blend of Sunflower & Sesame Oil into Oil Powder & its Use in the Formulation of Frozen Dessert Mix","category":"Healthy fat enrichment","sheet":"Functional Ingredients and tech","description":"The synergistic blends of sunflower oil (SO) (50–80%) and sesame oil (SEO) (20–50%) were optimized for improved thermal stability, better retention of antioxidants, and balanced ratio of ω-fatty acids (ω-6 and ω-9). 80:20 blend of sunflower and sesame oils toprovide a nutritionally stable ratio of omega-3 and omega-6 fatty acids. To make these healthy oils shelf-stable and easy to mix into frozen desserts, the team uses Spray Drying to convert the liquid oil into a fine \"oil powder\".","target":"Essential fatty acid enrichment, cardiovascular health","tg":"General population","institute":"IIT, KGP","personnel":"https://www.researchgate.net/publication/339016760_Microencapsulation_of_oil_blend_and_preparation_of_shelf_stable_oil_powder","link":"","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":37,"product":"ALA-Rich Margarine Powder","category":"Healthy fat enrichment","sheet":"Functional Ingredients and tech","description":"","target":"Omega-3 enrichment, cardiovascular health","tg":"vegetarians/vegans, cardiovascular risk groups","institute":"NIFTEMK","personnel":"PI: Dr. Rajni Chopra","link":"","normInst":"NIFTEMK"},{"id":38,"product":"Unveiling the Potential of Cashew Apple as a Fat Replacer in Low-Fat Muffins: Multivariate Study of Nutritional, Technological, Oxidation and Organoleptic Properties","category":"Healthy fat enrichment","sheet":"Functional Ingredients and tech","description":"achieving a 25% less fat, 3-fold higher polyphenol content, 1.7-fold greater antioxidant activity, and a 41.75% reduction in peroxide value compared to the control. cashew apple juice (CAJ), as an effective and sustainable natural fat replacer for developing nutritionally enriched, reduced-fat muffins with desirable quality attributes","target":"Reduced-fat nutrition, weight management","tg":"Weight-conscious consumers, individuals with obesity/CVD risk, general consumers","institute":"Jyoti Nishad: ICAR-Directorate of Cashew Research,                                                                                                                  Nishmitha B.: St. Aloysius College                                                                                                                                              Aashitha Kallagadde: Mangalore University                                                                                                                                                                  Eldho Varghese: ICAR-Central Marine Fisheries Research Institute                                                                                                                     Jamboor Dinakara Adiga: ICAR-Directorate of Cashew Research                                                                                                                           Veena Gonibeedu Lakshmana: ICAR-Directorate of Cashew Research                                                                                                                  Rajashekara H.: ICAR-Directorate of Cashew Research                                                                                                                                       Bhagya H. P.: ICAR-Directorate of Cashew Research                                                                                                                                           Aswathy Chandrakumar: ICAR-Directorate of Cashew Research                                                                                                                              Babli Mog: ICAR-Directorate of Cashew Research                                                                                                                                                   Rekha Kumari Meena: NIFTEM","personnel":"","link":"(PDF) Unveiling the Potential of Cashew Apple as a Fat Replacer in Low-Fat Muffins: Multivariate Study of Nutritional, Technological, Oxidation and Organoleptic Properties","normInst":"ICAR-Directorate of Cashew Research"},{"id":39,"product":"Incorporation of Wheatgrass powder and juice in different food items","category":"Healthy fat enrichment","sheet":"Functional Ingredients and tech","description":"","target":"Antioxidant support, micronutrient enrichment","tg":"General population","institute":"NIFTEMK","personnel":"Mohammed Nayeem and Komal Chauhan","link":"","normInst":"NIFTEMK"},{"id":40,"product":"Roselle dried powder rich in iron and vit C","category":"Micronutrient enrichment","sheet":"Functional Ingredients and tech","description":"","target":"food fortification with iron and vitamin C, anemia prevention","tg":"Children, adolescents (especially girls), women of reproductive age, pregnant women, individuals at risk of iron deficiency anemia","institute":"CSIR-CFTRI","personnel":"https://cftri.res.in/translational_research","link":"","normInst":"CSIR-CFTRI"},{"id":41,"product":"Enhancing the Bioavailability of Vitamin D and Magnesium supplementation","category":"Micronutrient enrichment","sheet":"Functional Ingredients and tech","description":"vitamin D  and magnesium (cofactor for the enzymes that activate vitamin D and vitamin-D-binding protein) through co-delivery using 3D printed self-nanoemulsifying gels","target":"Bone health, improved vitamin D and magnesium status","tg":"Children, adolescents, elderly individuals, individuals at risk of vitamin D deficiency","institute":"NIFTEMT","personnel":"Dr. Dhanya George, Under the mentorship of Dr. Jeyan Arthur Moses","link":"ongoing project","normInst":"NIFTEMT"},{"id":42,"product":"Vitamin D2/B2/B12 Biofortified Mushroom Powder","category":"Micronutrient enrichment","sheet":"Functional Ingredients and tech","description":"","target":"Micronutrient fortification, bone health, energy metabolism","tg":"Vegetarians/vegans, elderly individuals, children, micronutrient-deficient populations","institute":"NIFTEMK","personnel":"PI: Dr. Neetu Taneja; Co-PIs: Prof. Komal Chauhan, Ms. Ananya Rana, Mr. Mukesh Dwangan","link":"commercialization-ready technology mentioned on NIFTEM-Kundli's Dean Research & Outreach portal","normInst":"NIFTEMK"},{"id":43,"product":"Vitamin D2/B2/B12 Biofortified Mushroom Flour","category":"Micronutrient enrichment","sheet":"Functional Ingredients and tech","description":"","target":"Micronutrient fortification, bone health, energy metabolism","tg":"Vegetarians/vegans, elderly individuals, children, micronutrient-deficient populations","institute":"NIFTEMK","personnel":"PI: Dr. Neetu Taneja; Co-PIs: Prof. Komal Chauhan, Ms. Ananya Rana, Mr. Mukesh Dwangan","link":"commercialization-ready technology mentioned on NIFTEM-Kundli's Dean Research & Outreach portal","normInst":"NIFTEMK"},{"id":44,"product":"Development of process for β-carotene-in cyclodextrine-in-iron liposomes for delivery of nutritional suppliments","category":"Micronutrient enrichment","sheet":"Functional Ingredients and tech","description":"","target":"Vitamin A and iron supplementation, anemia prevention, improved micronutrient bioavailability","tg":"Children, adolescent girls, women of reproductive age, pregnant women, micronutrient-deficient populations","institute":"NIFTEMT","personnel":"Dr. Sayantani Dutta,DST- INSPIRE faculty","link":"GAP-035--Development of process for beta-carotene-DrSayantani.pdf","normInst":"NIFTEMT"},{"id":45,"product":"Development of riboflavin enriched probiotic fermented product to mitigate riboflavin deficiency in India and South African children","category":"Micronutrient enrichment","sheet":"Functional Ingredients and tech","description":"","target":"Riboflavin deficiency prevention, gut health","tg":"General population","institute":"NIFTEMK","personnel":"Dr. Vijendra Mishra","link":"","normInst":"NIFTEMK"},{"id":46,"product":"Fortification of Vitamin A and D in Soya Milk for Health Benefits","category":"Micronutrient enrichment","sheet":"Functional Ingredients and tech","description":"","target":"Vitamin A & D supplementation, bone and immune health","tg":"General population","institute":"IIT, KGP","personnel":"Punyadarshini Punam Tripathy","link":"","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":47,"product":"Anthocyanin from calyx of Hibiscus sadbariffa (roselle)","category":"Food quality enhancers","sheet":"Functional Ingredients and tech","description":"","target":"natural food colurant, antioxidant rich","tg":"-","institute":"CSIR-CFTRI","personnel":"https://cftri.res.in/translational_research","link":"","normInst":"CSIR-CFTRI"},{"id":48,"product":"Marigold Oleoresin","category":"Food quality enhancers","sheet":"Functional Ingredients and tech","description":"contains pigment lutein","target":"natural food colurant, antioxidant rich","tg":"-","institute":"CSIR-CFTRI","personnel":"Marigold Oleoresin","link":"","normInst":"CSIR-CFTRI"},{"id":49,"product":"Natural flavourants for food application","category":"Food quality enhancers","sheet":"Functional Ingredients and tech","description":"Decalepis hamiltonii Wight & Arn, an aromatic root commonly known as swallow root, an isomer of vanillin","target":"natural ingredient replacement","tg":"-","institute":"CSIR-CFTRI","personnel":"","link":"","normInst":"CSIR-CFTRI"},{"id":50,"product":"β-manno-oligosaccharides (β-MOS)","category":"Metabolic health","sheet":"Functional Ingredients and tech","description":"β-Mannans are short chains of mannose sugar units linked by β-1,4 glycosidic bonds — essentially the broken-down, bioactive fragments of naturally occurring plant mannans (gums and seed polysaccharides). β-MOS from guar gum, copra meal, and konjac glucomannan were prepared using GH26 recombinant endo-mannanase, ManB-1601, cloned, expressed, and purified from Bacillus sp. CFR1601.","target":"Prebiotic nutrition, gut microbiota modulation, digestive health, immune support","tg":"General population, individuals with gut health concerns, children, elderly individuals, health-conscious consumers","institute":"CSIR-CFTRI","personnel":"Structural diversity and prebiotic potential of short chain β-manno-oligosaccharides generated from guar gum by endo-β-mannanase (ManB-1601) - ScienceDirect","link":"","normInst":"CSIR-CFTRI"},{"id":51,"product":"Roller milling process for fenugreek fiber and gum","category":"Metabolic health","sheet":"Functional Ingredients and tech","description":"Dietary fiber from fenugreek  withstands frying, baking, cooking, and freezing. used in any food preparation as a source of dietary fiber.","target":"deliver dietary fiber, glycemic control, cholesterol management, satiety/weight management","tg":"metabolic disorders","institute":"CSIR-CFTRI","personnel":"https://cftri.res.in/technologies/BP/ffg.pdf","link":"","normInst":"CSIR-CFTRI"},{"id":52,"product":"Synthesis and evaluation of alginate-chitosan microcapsules for targeted delivery of vitamin B12 producing probiotic strain: in vitro and in vivo approach","category":"Metabolic health","sheet":"Functional Ingredients and tech","description":"","target":"Probiotic Gut health, vitamin B12 supplementation, microbiome support","tg":"Vegetarians/vegans, elderly individuals, people with B12 deficiency","institute":"NIFTEMK","personnel":"Dr. Mamta Kumari, Dr Vijendra Mishra","link":"","normInst":"NIFTEMK"},{"id":53,"product":"Evaluation of Green Functional Foods Fortified With Cereal Grasses In Reducing The Risk Of Metabolic Syndrome","category":"Metabolic health","sheet":"Functional Ingredients and tech","description":"","target":"Metabolic syndrome risk reduction, antioxidant support","tg":"metabolic syndrome risk groups","institute":"NIFTEMK","personnel":"Dr. Komal Chauhan","link":"","normInst":"NIFTEMK"},{"id":54,"product":"PURIFICATION AND CHARACTERIZATION OG GLYCOSIDIC CONJUGATES FROM BRYOPHILLUM PINNATUM FOR THEIR ANTI-DIABITIC, ANTITYROSINASE AND ANTI-INFLAMATORY ACTIVITY","category":"Metabolic health","sheet":"Functional Ingredients and tech","description":"","target":"Anti-diabetic, anti-inflammatory, antioxidant support","tg":"Diabetics, adults with inflammatory conditions","institute":"IIT, KGP","personnel":"Rintu Banerjee","link":"","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":55,"product":"Incorporation of oyster mushroom powder and pearl millet flour improves the nutritional quality and glycemic response of Indian flatbread. (NAAS 7.6)","category":"Metabolic health","sheet":"Functional Ingredients and tech","description":"The present study will be very helpful for a diabetic patient to take the best composition of flatbread in their diet to effectively manage their rise in blood glucose level.","target":"Improved nutritional quality, lower glycemic response","tg":"Diabetics/prediabetics, health-conscious consumers, general population","institute":"PAU","personnel":"Dhillon, G.K., Mahajan, M., Kour, A. and Kaur, K. (2024).","link":"https://www.researchgate.net/publication/377001922_Incorporation_of_oyster_mushroom_powder_and_pearl_millet_flour_improves_the_nutritional_quality_and_glycemic_response_of_Indian_flatbread                                                                                                     Int J Food Engg, https://doi.org/10.1515/ijfe-2023-0167","normInst":"PAU"},{"id":56,"product":"Bioactive compounds, pharmacological activity and food application of Ficusracemosa","category":"Metabolic health","sheet":"Functional Ingredients and tech","description":"Ficus racemosa (fig), curing  various diseases/disorders including diabetes, liver disorders, diarrhea, inflammatory conditions, hemorrhoids, respiratory and urinary diseases","target":"Antioxidant, anti-inflammatory, metabolic health","tg":"metabolic syndrome risk groups","institute":"PAU","personnel":"Chaware, G.K., Kumar, V., Kumar, S., Kumar, P. (2020).","link":"(PDF) Bioactive Compounds, Pharmacological Activity and Food Application of Ficus racemosa: A Critical Review","normInst":"PAU"},{"id":57,"product":"Putative antidiabetic herbal food ingredients: Nutra/functional properties, bioavailability and effect on metabolic pathways.","category":"Metabolic health","sheet":"Functional Ingredients and tech","description":"Allium sativum (Garlic):  allicin, diallyl disulfide, diallyl trisulfide, s-allyl cysteine,                                 Psidium guajava (Guava):  polyphenols, alkaloids, polysaccharides\nStevia rebaudiana (Stevia): stevioside, rebaudioside A–F, steviolbioside,                                            Ganoderma lucidum (Reishi Mushroom): β-glucan, polysaccharides, triterpenoids (ganoderic acids)\nPunica granatum (Pomegranate): gallic acid, punicic acid, anthocyanins, quercetin, tannins, Momordica charantia (Bitter Gourd/Bitter Melon): charantin, vicine, polypeptide-p (p-insulin), conjugated linolenic acid\nMurraya koenigii (Curry Leaf): flavonoids, alkaloids (mahanine, girinimbiol, koenidine, etc.), Artocarpus heterophyllus (Jackfruit): tannic acid, quercetin, pro-anthocyanins\nMangifera indica (Mango): mangiferin, gallic acid, catechins, quercetin, kaempferol, phenolic compounds,                                                                                                                                                  Aegle marmelos (Bael/Indian Quince): marmesin, angeline, marmelosin, alkaloids, flavonoids\nMoringa oleifera (Moringa/Drumstick): glucomoringin, polyphenols, flavonoids, β-carotene, Syzygium cumini (Black Plum/Jamun): gallic acid, quercetin, ellagic acid, chlorogenic acid, catechin","target":"Blood glucose management, metabolic health","tg":"Diabetics, prediabetics, metabolic syndrome risk groups","institute":"PAU","personnel":"Iid, I. I., Kumar, S., Shukla, S., Kumar, V., & Sharma, R. (2020).","link":"Putative antidiabetic herbal food ingredients: Nutra/functional properties, bioavailability and effect on metabolic pathways - ScienceDirect","normInst":"PAU"},{"id":58,"product":"Antidiabetic, antihyperlipidemic and antioxidant potential of G ymnema Sylvestre ( Gurmar) in alloxan/ streptozotocin – induced diabetic albino rats and development of food products using bark and leaves as ingredient","category":"Metabolic health","sheet":"Functional Ingredients and tech","description":"","target":"Antidiabetic, antihyperlipidemic, antioxidant support","tg":"metabolic syndrome risk groups","institute":"NIFTEMK","personnel":"Dr. Komal Chauhan","link":"","normInst":"NIFTEMK"},{"id":59,"product":"Banana blossom powder & extract","category":"Metabolic health","sheet":"Functional Ingredients and tech","description":"","target":"Dietary fiber enrichment, glycemic control","tg":"metabolic syndrome risk groups","institute":"NIFTEMT","personnel":"","link":"","normInst":"NIFTEMT"},{"id":60,"product":"CL22209, a standardized Asparagus racemosus root extract, demonstrates improved ovarian morphology, menstrual regularity, and metabolic parameters in women with polycystic ovary syndrome in a randomized, controlled trial","category":"Metabolic health","sheet":"Functional Ingredients and tech","description":"Shatavari","target":"Hormonal balance, reproductive and metabolic health","tg":"Women, women of reproductive age","institute":"","personnel":"","link":"https://pmc.ncbi.nlm.nih.gov/articles/PMC12767677/","normInst":"Other / Collaborative"},{"id":61,"product":"Functional molecules from honey for the management of diabetes and obesity (Dabur)","category":"Metabolic health","sheet":"Functional Ingredients and tech","description":"","target":"Blood glucose management, weight management","tg":"Diabetics, overweight/obese individuals, metabolic syndrome risk groups","institute":"TDU","personnel":"Dr CN Vishnuprasad","link":"","normInst":"TDU"},{"id":62,"product":"Technology for production of encapsulated MCT oil powder using spray drying","category":"Metabolic health","sheet":"Functional Ingredients and tech","description":"","target":"easy to digest and absorption of fat","tg":"fat malabsorption disorders","institute":"NIFTEMT","personnel":"Dr. C. Anandharamakrishnan\nDr. V. R. Sinija\nDr. Jeyan Arthur Moses","link":"sponsed project","normInst":"NIFTEMT"},{"id":63,"product":"Makhana Rotis as a Functional Food for Type 2 Diabetes: Findings from the First Clinical Trial","category":"Metabolic health","sheet":"Functional Ingredients and tech","description":"","target":"Blood glucose management, metabolic health","tg":"Diabetics, prediabetics, metabolic syndrome risk groups","institute":"ICMR-NIN","personnel":"Mahesh Kumar Mummadi, CED Div","link":"","normInst":"ICMR-NIN"},{"id":64,"product":"Development of low and moderate glycemic index, and glycemic load food products for the management of diabetes, pre-diabetes and other non-communicable diseases","category":"Metabolic health","sheet":"Functional Ingredients and tech","description":"","target":"Blood glucose management, metabolic health","tg":"Diabetics, prediabetics, metabolic syndrome risk groups","institute":"ICMR - NIN","personnel":"","link":"","normInst":"ICMR-NIN"},{"id":65,"product":"Design Food Formulation with Resistant Starch and Protein for Diabetic/nephro-diabetic Patients: An Approach Towards Commercialization # 5344","category":"Metabolic health","sheet":"Functional Ingredients and tech","description":"","target":"Blood glucose management, metabolic health","tg":"Diabetics, prediabetics, metabolic syndrome risk groups","institute":"IIT, KGP","personnel":"Rintu Banerjee","link":"","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":66,"product":"VegitaMeal","category":"Metabolic health","sheet":"Functional Ingredients and tech","description":"nutritional supplement formulated for healthy and diabetic individuals. utilizes the low-glycemic index (GI) properties of millets and fortified plant proteins to provide a balanced meal replacement","target":"Low GI food","tg":"Diabetics, prediabetics, metabolic syndrome risk groups","institute":"IIT, KGP","personnel":"","link":"","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":67,"product":"Incorporation of oyster mushroom powder and pearl millet flour improves the nutritional quality and glycemic response of Indian flatbread.","category":"Metabolic health","sheet":"Functional Ingredients and tech","description":"The present study will be very helpful for a diabetic patient to take the best composition of flatbread in their diet to effectively manage their rise in blood glucose level.","target":"Improved nutrition, glycemic control","tg":"Diabetics, prediabetics, metabolic syndrome risk groups","institute":"PAU","personnel":"Dhillon, G.K., Mahajan, M., Kour, A. and Kaur, K. (2024).","link":"https://www.researchgate.net/publication/377001922_Incorporation_of_oyster_mushroom_powder_and_pearl_millet_flour_improves_the_nutritional_quality_and_glycemic_response_of_Indian_flatbread                                                                                                     Int J Food Engg, https://doi.org/10.1515/ijfe-2023-0167","normInst":"PAU"},{"id":68,"product":"Synthesis of Steviosides from Stevia and its Application in Development of Low Calorie Grapefruit Jam","category":"Sugar alternatives","sheet":"Functional Ingredients and tech","description":"","target":"Sugar reduction, weight management, glycemic control","tg":"Diabetics, overweight individuals, health-conscious general population","institute":"IIT, KGP","personnel":"Punyadarshini Punam Tripathy","link":"Completed project","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":69,"product":"ENZYMATIC PRODUCTION OF TAGATOSE: A LOW CALORIE SUGAR","category":"Sugar alternatives","sheet":"Functional Ingredients and tech","description":"","target":"Sugar replacement, glycemic control, calorie reduction","tg":"Diabetics, overweight individuals, health-conscious consumers","institute":"IIT, KGP","personnel":"Rintu Banerjee","link":"","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":70,"product":"Development of Nutritional supplements for Sports Children","category":"Others","sheet":"Functional Ingredients and tech","description":"","target":"Sports nutrition, growth, performance and recovery","tg":"Physically active Children","institute":"NIFTEMK","personnel":"Dr. Komal Chauhan, Dr. Anupama Singh","link":"","normInst":"NIFTEMK"},{"id":71,"product":"Development of neutraceutical product for special persons","category":"Others","sheet":"Functional Ingredients and tech","description":"","target":"Specialized nutritional support","tg":"-","institute":"NIFTEMT","personnel":"Dr. V. Hema","link":"","normInst":"NIFTEMT"},{"id":72,"product":"Development of non-dairy symbiotic food to ensure food safety & combat hidden hunger deficiency","category":"Others","sheet":"Functional Ingredients and tech","description":"","target":"Micronutrient support, gut healh","tg":"general population","institute":"NIFTEMT","personnel":"Dr. R. Vidyalakshmi (PI)\nDr. V. Hema (Co-PI)","link":"","normInst":"NIFTEMT"},{"id":73,"product":"Validation and Refinement of Indigenous Nutrigrain Mix","category":"Others","sheet":"Functional Ingredients and tech","description":"","target":"Food nutrient quality enhancement","tg":"general population","institute":"NIFTEMT","personnel":"Dr. DV. Chidanand - PI\nDr. A. Amudhasurabi - Co-PI\nDr. R. JaganMohan - Co-PI\nDr. S. Akalya - Co-PI","link":"","normInst":"NIFTEMT"},{"id":74,"product":"Nutrimix","category":"Others","sheet":"Functional Ingredients and tech","description":"","target":"Food nutrient quality enhancement","tg":"general population","institute":"NDRI, Dairy Technology","personnel":"Ashish Kumar Singh, P.N. Raju, Amol Sahare, R.R.B. Singh and Sumit Arora","link":"","normInst":"NDRI / ICAR-NDRI"},{"id":75,"product":"Development and Promotion of Low Cost Value added Weaning Foods","category":"Others","sheet":"Functional Ingredients and tech","description":"","target":"Infant nutrition, growth and development","tg":"Infant (6-24 months)","institute":"NDRI","personnel":"Dr Anamika Singh","link":"","normInst":"NDRI / ICAR-NDRI"},{"id":76,"product":"Engineered Health Rice","category":"Others","sheet":"Functional Ingredients and tech","description":"Broken rice ground into flour and Fe, B12, Folic acid are infused to it then kernel shaped extruded","target":"Micronutrient enriched","tg":"Children, adolescents, women of reproductive age, pregnant and lactating women, and other populations at risk of iron, folate, and vitamin B12 deficiencies.","institute":"IIT, KGP","personnel":"PI: H.N Mishra","link":"","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":77,"product":"low GI rice","category":"Others","sheet":"Functional Ingredients and tech","description":"GI<55, high fiber & protein, better mineral profile, improved digestibility control, diabetes friendly using broken rice, millets, pseudocereals","target":"Diabetes specific","tg":"Persons with metabolic disorders","institute":"IIT, KGP","personnel":"Jayeeta Mitra, Kanishka Bhunia","link":"10.1111/jfpp.16077","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":78,"product":"Paushtik atta","category":"Others","sheet":"Functional Ingredients and tech","description":"blend of 89 parts of whole wheat flour, 10 parts of low fat soya flour and 1 part of common salt together with vitamin-mineral premix","target":"Supplementary food","tg":"young boys/girls and aged/highly physically active people","institute":"CSIR-CFTRI","personnel":"","link":"Paushtik atta","normInst":"CSIR-CFTRI"},{"id":79,"product":"Formulation of composite blends flours using corn (Zea mays L.) and sesame (Sesamum indicum): effect of addition of germinated corn flour (Atp and Coca-sr varieties) on gruels energy density, total soluble sugar, free amino nitrogen, consistency and acceptability.","category":"Others","sheet":"Functional Ingredients and tech","description":"","target":"Protein-energy nutrition, complementary feeding, growth and development","tg":"Infants, young children, undernourished populations","institute":"NIFTEMT","personnel":"Mentor - Dr. N. Venkatachalapathy\nStudent - Mr. Tambo Tene Stephano DST - C.V. Raman","link":"","normInst":"NIFTEMT"},{"id":80,"product":"Development and storage of fortified food products with cereal grasses and evaluation of their therapeutic characteristics.","category":"Others","sheet":"Functional Ingredients and tech","description":"","target":"Antioxidant support, micronutrient enrichment","tg":"General population","institute":"NIFTEMK","personnel":"Dr. Komal Chauhan","link":"","normInst":"NIFTEMK"},{"id":81,"product":"Malted Proso Millet","category":"Others","sheet":"Functional Ingredients and tech","description":"","target":"Improved digestibility, energy and nutrient enrichment","tg":"General population esprcially children and elderly","institute":"NIFTEMK","personnel":"PI: Dr. Barjindar Pal Kaur; Co-PIs: Dr. Rakhi Singh, Dr. S. Thangalakshmi","link":"","normInst":"NIFTEMK"},{"id":82,"product":"Instant Pearl Millet Porridge Powder","category":"Others","sheet":"Functional Ingredients and tech","description":"","target":"Energy and micronutrient nutrition, growth and development","tg":"General population esprcially children and elderly","institute":"NIFTEMT","personnel":"Dr. S. Bhuvana - PI\nDr.R. Vidyalakshmi - Co-PI\nDr. R. Meenatchi - Co-PI","link":"Sponsored Research Project (SRP)","normInst":"NIFTEMT"},{"id":83,"product":"nutri-cereals","category":"Others","sheet":"Functional Ingredients and tech","description":"data unavailable","target":"improved nutrient delivery","tg":"General population","institute":"ICMR-NIN","personnel":"","link":"","normInst":"ICMR-NIN"},{"id":84,"product":"Whey-Skim Milk-Millet Based Complementary Food","category":"Others","sheet":"Functional Ingredients and tech","description":"","target":"complemantary feed","tg":"Infants and young children (6–24 months)","institute":"NDRI","personnel":"A.K. Singh","link":"","normInst":"NDRI / ICAR-NDRI"},{"id":85,"product":"Probiotic cold coffee","category":"Coffee","sheet":"RTD & Beverages","description":"Polyphenol enriched cold coffee containing viable count of >107 CFU/gm of a Lactobacillus pure culture is formulate","target":"Gut health, microbiome support","tg":"general population","institute":"CSIR-CFTRI","personnel":"CFTRI","link":"","normInst":"CSIR-CFTRI"},{"id":86,"product":"Anti-oxidant rich green coffee beverages","category":"Coffee","sheet":"RTD & Beverages","description":"Green coffee extract rich in bioactive molecules are used for preparation of natural polyphenol rich carbonated and non carbonated beverages. beneficial for anti-oxidant properties","target":"Antioxidant support, metabolic health","tg":"general population","institute":"CSIR-CFTRI","personnel":"CFTRI","link":"","normInst":"CSIR-CFTRI"},{"id":87,"product":"Development of herbal coffee","category":"Coffee","sheet":"RTD & Beverages","description":"","target":"Wellness beverage","tg":"general population","institute":"NIFTEMT","personnel":"Dr. D.V. Chidanand - PI\nDr. N. Baskaran - Co-PI\nDr. C.K. Sunil - Co-PI\nDr. Praveena - Co-PI","link":"Sponsored Research Project (SRP)","normInst":"NIFTEMT"},{"id":88,"product":"Geriatric Health Beverages","category":"Probiotic an prebiotic drinks","sheet":"RTD & Beverages","description":"consist of whey protein concentrate (lactoferrin, bacteriocins, and probiotics)","target":"Healthy ageing, protein nutrition, immune and gut health","tg":"Elderly individuals, older adults at risk of malnutrition","institute":"CSIR-CFTRI","personnel":"https://www.thepharmajournal.com/archives/2022/vol11issue6S/PartE/S-11-5-277-166.pdf","link":"","normInst":"CSIR-CFTRI"},{"id":89,"product":"Fermented \"Psychobiotics\" drinks/ beverages","category":"Probiotic an prebiotic drinks","sheet":"RTD & Beverages","description":"inoculated with specific Lactic Acid Bacteria (LAB) to ferment the beverage and naturally produce neuro-active compounds like GABA, serotonin & dopamine via gut-brain axis, which reduces anxiety and supports cognitive health in seniors","target":"Cognitive health, gut-brain axis support","tg":"general population","institute":"IIT, KGP & GloballyGI Experiences Private Limited","personnel":"Gayatri Mishra","link":"","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":90,"product":"Process Development for Synbiotic Millet Based Beverage and Instant Powder","category":"Probiotic an prebiotic drinks","sheet":"RTD & Beverages","description":"Bati Mandia with Leuconostoc mesenteroide","target":"Gut health, digestive health, microbiome support","tg":"general population","institute":"NITR","personnel":"Dr. S. Shanmugasundaram - PI\nDr. V. Hema - Co-Pi\nDr. S. Anandakumar - Co-Pi\nDr. Kamatchi Devi S - Co-Pi\nDr. E. Arunkumar - Co-Pi","link":"Sponsored Research Project (SRP)","normInst":"NITR"},{"id":91,"product":"Development of Instant probiotic fruit juice powder","category":"Probiotic an prebiotic drinks","sheet":"RTD & Beverages","description":"","target":"Gut health, microbiome support","tg":"general population","institute":"NIFTEMK","personnel":"Dr. Vijendra Mishra, Dr. P.K. Nema, Er. Vijay Singh Sharanagat","link":"","normInst":"NIFTEMK"},{"id":92,"product":"Engineering scalable bioprocess solutions for value-added fermented probiotic beverages","category":"Probiotic an prebiotic drinks","sheet":"RTD & Beverages","description":"","target":"Gut health, microbiome support","tg":"general population","institute":"IIT, KGP","personnel":"Praveen Kumar Sappati","link":"Completed project","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":93,"product":"Aloe vera probiotic lassi","category":"Probiotic an prebiotic drinks","sheet":"RTD & Beverages","description":"","target":"Gut health, microbiome support","tg":"general population","institute":"ICAR-NDRI","personnel":"Shaik Abdul Hussain, G.R. Patil, R.R.B. Singh","link":"","normInst":"NDRI / ICAR-NDRI"},{"id":94,"product":"probiotic carrot nectar","category":"Probiotic an prebiotic drinks","sheet":"RTD & Beverages","description":"vegetable-based beverage, incorporating the probiotic bacterium Lactiplantibacillus plantarum MCC5231. This meets the FSSAI’s nectar specification criteria and fulfills more than 50% of daily requirement of Vitamin A.","target":"Probiotic and Vitamin A supplementation","tg":"individuals with lactose intolerance, general population","institute":"CSIR-CFTRI","personnel":"","link":"probiotic carrot nectar","normInst":"CSIR-CFTRI"},{"id":95,"product":"Fermenteed beverages from banana pseudo stem corer juice","category":"Probiotic an prebiotic drinks","sheet":"RTD & Beverages","description":"yeast (Saccharomyces ellipsoideus, NCIM-3200) and lactic acid bacteria (Lactobacillus plantarum, MTCC 6161) fermented beverages from banana pseudostem core juice enriched with honey (5%) and liquid whey (10%). Results indicated that quality of yeast fermented beverage remained same upto \n60 days of storage whereas LAB fermented beverage deteriorated after 7 days and 30 days under ambient \nand refrigerated temperature respectively.","target":"Gut health, microbiome support","tg":"general population","institute":"Gandhi Krishi Vigyan Kendra, University of \nAgricultural Sciences, Bangalore, \nKarnataka, India","personnel":"RTS fruit juice & beverages","link":"","normInst":"GKVK / UAS Bangalore"},{"id":96,"product":"Development of Instant probiotic fruit juice powder","category":"Probiotic an prebiotic drinks","sheet":"RTD & Beverages","description":"","target":"Gut health, microbiome support","tg":"general population","institute":"NIFTEMK","personnel":"Dr. Vijendra Mishra, Dr. P.K. Nema, Er. Vijay Singh Sharanagat","link":"","normInst":"NIFTEMK"},{"id":97,"product":"Development of different flavoured Gut-Guarding Kombucha","category":"Probiotic an prebiotic drinks","sheet":"RTD & Beverages","description":"","target":"Gut health, microbiome support","tg":"general population","institute":"NIFTEMT","personnel":"Dr.V.Chandrasekar PI\nDr. R. Jaganmohan - Co-PI\nDr. S. Akalya Co-PI","link":"Sponsored Research Project (SRP)","normInst":"NIFTEMT"},{"id":98,"product":"Protein-rich instant rice beverage mix and its quality attributes. - ePrints@CFTRI","category":"Protein Rich","sheet":"RTD & Beverages","description":"","target":"Protein enrichment, growth and muscle maintenance","tg":"general population","institute":"","personnel":"","link":"","normInst":"Other / Collaborative"},{"id":99,"product":"Development and quality evaluation of protein enriched fruit juices","category":"Protein Rich","sheet":"RTD & Beverages","description":"","target":"Protein enrichment, growth and muscle maintenance","tg":"general population","institute":"NIFTEMK","personnel":"Jain Kapila, Chauhan Komal, Bhatnagar Vibha","link":"","normInst":"NIFTEMK"},{"id":100,"product":"Protein-rich Instant Rice Beverage Mix","category":"Protein Rich","sheet":"RTD & Beverages","description":"from bio-processed rice as grain source, it contained protein (20.05%), calcium (680 mg/100 g), iron (9.35 mg/100 g), and 6.93% total dietary fiber (94% soluble fiber).","target":"Protein enrichment, growth and muscle maintenance","tg":"general population","institute":"CSIR-CFTRI","personnel":"CFTRI","link":"","normInst":"CSIR-CFTRI"},{"id":101,"product":"RTS drink from Spirullina and Phycocyanin","category":"Protein Rich","sheet":"RTD & Beverages","description":"Prepared with the ‘Whole Spirulina’ to harness all the nutritional benefits of Spirulina.  The beverage contains nutritionally important pigments such as natural blue coloured Nutraceutical, Phycocyanin, Carotenoids and Chlorophyll.  The Spirulina also contributes, proteins, B group of vitamins and minerals to the beverage.","target":"Protein and micronutrient enrichment, antioxidant support, immune health","tg":"general population","institute":"CSIR-CFTRI","personnel":"","link":"","normInst":"CSIR-CFTRI"},{"id":102,"product":"Bajra Lassi","category":"Dairy related","sheet":"RTD & Beverages","description":"","target":"Gut health, calcium and protein nutrition, digestive wellness","tg":"general population","institute":"NDRI, Dairy Technology","personnel":"","link":"","normInst":"NDRI / ICAR-NDRI"},{"id":103,"product":"Whey Jaljeera Drink","category":"Dairy related","sheet":"RTD & Beverages","description":"","target":"Hydration, protein supplementation","tg":"general population","institute":"NDRI, Dairy Technology","personnel":"Ashish Kumar Singh, Sudhir Singh, G.R. Patil and R.R.B. Singh","link":"","normInst":"NDRI / ICAR-NDRI"},{"id":104,"product":"Whey Mango Drink","category":"Dairy related","sheet":"RTD & Beverages","description":"","target":"Hydration, digestive health, protein supplementation","tg":"general population","institute":"NDRI, Dairy Technology","personnel":"Ashish Kumar Singh, Sudhir Singh, G.R. Patil and R.R.B. Singh","link":"","normInst":"NDRI / ICAR-NDRI"},{"id":105,"product":"Banana Pseudo Stem Juice","category":"Fruit-Based Beverages","sheet":"RTD & Beverages","description":"Juice from banana stem is a well-known remedy for urinary disorders. It has been found to be of great help in the treatment for the removal of stones in the kidney, gall bladder and prostate. Due to its high content of phenolics, tannins and minerals its consumption is limited. Its astringent taste has been masked by blending it with suitable fruit juices or spices to render the product more palatable.","target":"Dietary Fiber and micronutrient rich","tg":"general population","institute":"CSIR-CFTRI","personnel":"","link":"","normInst":"CSIR-CFTRI"},{"id":106,"product":"Coconut beverage from tender coconut","category":"Fruit-Based Beverages","sheet":"RTD & Beverages","description":"","target":"Hydration, micronutrients, electrolyte replenishment","tg":"general population","institute":"CSIR-CFTRI","personnel":"Coconut beverage from tender coconut","link":"","normInst":"CSIR-CFTRI"},{"id":107,"product":"RTS fruit juice & beverages","category":"Fruit-Based Beverages","sheet":"RTD & Beverages","description":"Mango, Oranges, Grapes , Acid limes, Passion fruit, Banana, Guava, Pineapple, Papaya, Litchi, Apples, Pomegranate","target":"Hydration, electrolyte replenishment","tg":"general population","institute":"CSIR-CFTRI","personnel":"","link":"","normInst":"CSIR-CFTRI"},{"id":108,"product":"Jamoon fruit products","category":"Fruit-Based Beverages","sheet":"RTD & Beverages","description":"Jamun RTS beverage","target":"Glycemic control, antioxidant support","tg":"Diabetics/prediabetics, general population","institute":"CSIR-CFTRI","personnel":"Jamoon fruit products","link":"","normInst":"CSIR-CFTRI"},{"id":109,"product":"Kokum RTS Beverages & Squash","category":"Fruit-Based Beverages","sheet":"RTD & Beverages","description":"","target":"Hydration, micronutrients, electrolyte replenishment","tg":"general population","institute":"CSIR-CFTRI","personnel":"Kokum RTS Beverages & Squash","link":"","normInst":"CSIR-CFTRI"},{"id":110,"product":"Carbonated fruit beverages from selected fruits (mango, grapes, lime, orange)","category":"Fruit-Based Beverages","sheet":"RTD & Beverages","description":"carbonated fruit juice beverages containing fruit juice/pulp will be advantageous to the consumers and farmers by increasing the consumption of fruits.","target":"Hydration, electrolyte replenishment","tg":"general population","institute":"CSIR-CFTRI","personnel":"Carbonated fruit beverages from selected fruits (mango, grapes, lime, orange)","link":"","normInst":"CSIR-CFTRI"},{"id":111,"product":"Fortified sugarcane beverage in glass bottles","category":"Fruit-Based Beverages","sheet":"RTD & Beverages","description":"","target":"Energy, micronutrient fortification","tg":"general population","institute":"CSIR-CFTRI","personnel":"Fortified sugarcane beverage in glass bottles","link":"","normInst":"CSIR-CFTRI"},{"id":112,"product":"Value added products from custard apple","category":"Fruit-Based Beverages","sheet":"RTD & Beverages","description":"beverage and jelly","target":"Hydration, electrolyte replenishment","tg":"general population","institute":"CSIR-CFTRI","personnel":"https://cftri.res.in/technologies/FVP/vap.pdf","link":"","normInst":"CSIR-CFTRI"},{"id":113,"product":"Development of natural fruit-flavored drinking water","category":"Fruit-Based Beverages","sheet":"RTD & Beverages","description":"","target":"Hydration, electrolyte replenishment","tg":"general population","institute":"NIFTEMT","personnel":"Dr. Jeyan A Moses\nDr. V.R.Sinija\nDr.Hema","link":"Sponsored Research Project (SRP)","normInst":"NIFTEMT"},{"id":114,"product":"Process technology for development of selected functional fruit/edible flower based beverages","category":"Fruit-Based Beverages","sheet":"RTD & Beverages","description":"","target":"Hydration, electrolyte replenishment","tg":"general population","institute":"NIFTEMT","personnel":"Dr. V. R. Sinija\nDr. V. Hema\nDr. Jeyan Arthur Moses\nDr. S. Akalya","link":"Sponsored Research Project (SRP)","normInst":"NIFTEMT"},{"id":115,"product":"Apricot based water kefir fermented drink and the method of preperation thereof","category":"Fruit-Based Beverages","sheet":"RTD & Beverages","description":"Patent no: 588681","target":"Gut health, hydration support","tg":"general population","institute":"Sharada University, Greater Noida","personnel":"Anisha Adya","link":"","normInst":"Sharada University"},{"id":116,"product":"Formulation, characterization, and storage stability of phytonutrient-rich carbonated kinnow mandarin juice beverage.","category":"Fruit-Based Beverages","sheet":"RTD & Beverages","description":"","target":"Hydration & Antioxidant support","tg":"general population","institute":"PAU","personnel":"Aggarwal, P., Kaur, N., Kaur, S., Kaur, M. and Kaur, D. (2023).","link":"https://link.springer.com/article/10.1007/s11694-023-02105-1","normInst":"PAU"},{"id":117,"product":"Pomegranate juice & products","category":"Fruit-Based Beverages","sheet":"RTD & Beverages","description":"","target":"Hydration, anti oxidant support","tg":"general population","institute":"CSIR-CFTRI","personnel":"","link":"Pomegranate juice & products","normInst":"CSIR-CFTRI"},{"id":118,"product":"Glucose Amla beverage mix","category":"Functional & Fortified Beverages","sheet":"RTD & Beverages","description":"It is not suitable for diabetics. Can be reconstituted using water, tender coconut water, carbonated water or with any fruit juices.","target":"Hydration, Vitamin C and Polyphenol supplement","tg":"general population, not diabetic friendly","institute":"CSIR-CFTRI","personnel":"","link":"","normInst":"CSIR-CFTRI"},{"id":119,"product":"Formulation and Development of a Carbonated Functional Energy Beverages","category":"Functional & Fortified Beverages","sheet":"RTD & Beverages","description":"","target":"Hydration, Energy enhancement","tg":"general population","institute":"NIFTEMT","personnel":"Dr. S. Vignesh - PI\nDr. K. Sureshkumar - Co-PI\nDr. N. Baskaran - Co-Pi","link":"Sponsored Research Project (SRP)","normInst":"NIFTEMT"},{"id":120,"product":"Technology development for pulse Extracts blended orange juice and its quality evaluation","category":"Functional & Fortified Beverages","sheet":"RTD & Beverages","description":"","target":"Hydration, Protein enrichment, vitamin C nutrition","tg":"general population","institute":"NIFTEMK","personnel":"Kapila Jain, Komal Chauhan and Vibha Bhatnagar","link":"","normInst":"NIFTEMK"},{"id":121,"product":"Formulation of a novel honey-flavored field pea beverage stabilized with xanthan gum.","category":"Functional & Fortified Beverages","sheet":"RTD & Beverages","description":"","target":"Hydration, Plant-based protein nutrition, dietary fiber","tg":"general population","institute":"PAU","personnel":"Aditi, Kaur J, Kaur K, and Rehal J (2025)","link":"Formulation of a Novel Honey-flavored Field Pea Beverage Stabilized with Xanthan Gum | Plant Foods for Human Nutrition | Springer Nature Link","normInst":"PAU"},{"id":122,"product":"Shelf stable, nutritionally rich smoothies","category":"Functional & Fortified Beverages","sheet":"RTD & Beverages","description":"","target":"Hydration, nutrition supplement","tg":"general population","institute":"ICAR-NDRI","personnel":"Sathish Kumar, M.H, Latha Sabikhi, Thompkinson, Devarja, H.C, Sumit Arora","link":"","normInst":"NDRI / ICAR-NDRI"},{"id":123,"product":"Fortified beetroot extract beverage","category":"Functional & Fortified Beverages","sheet":"RTD & Beverages","description":"","target":"Hydration, nutrition supplement","tg":"general population","institute":"","personnel":"Sri Avinashilingam Deemed University for Women, Coimbatore","link":"","normInst":"Other / Collaborative"},{"id":124,"product":"Technology of heart friendly herbal-milk smoothie with prophylactic effects against CVD and associated risks","category":"Functional & Fortified Beverages","sheet":"RTD & Beverages","description":"","target":"Hydration, Cardiovascular health, lipid management","tg":"cardiovascular risk groups and general population","institute":"","personnel":"","link":"","normInst":"Other / Collaborative"},{"id":125,"product":"Beverage form ginger","category":"Herbal & Botanical Beverages","sheet":"RTD & Beverages","description":"thirst quenching, nutritious and (carminative) relieving flatulence","target":"Digestive health, anti-nausea support, antioxidant support","tg":"Adults, individuals with digestive discomfort, general population","institute":"CSIR-CFTRI","personnel":"Ginger beverage","link":"other byproducts: Ginger candy-cubes, Ginger candy titbits and Ginger powder","normInst":"CSIR-CFTRI"},{"id":126,"product":"Ginger Tea","category":"Herbal & Botanical Beverages","sheet":"RTD & Beverages","description":"A 15 g of dry mix dissolved in water/ carbonated water and used as a beverage in place of other flavored beverages. Also it can be used in tea preparation in place of sugar.","target":"Digestive wellness, immune support, antioxidant support","tg":"General population","institute":"CSIR-CFTRI","personnel":"Ginger Tea","link":"","normInst":"CSIR-CFTRI"},{"id":127,"product":"Processing of Different types of herbal Tea","category":"Herbal & Botanical Beverages","sheet":"RTD & Beverages","description":"","target":"Digestive wellness, immune support, antioxidant support","tg":"General population","institute":"NIFTEMT","personnel":"Dr. V. R. Sinija","link":"Sponsored Research Project (SRP)","normInst":"NIFTEMT"},{"id":128,"product":"Paan flavoured water","category":"Herbal & Botanical Beverages","sheet":"RTD & Beverages","description":"","target":"Refreshment, digestive wellness, hydration","tg":"General population","institute":"CSIR-CFTRI","personnel":"Paan flavoured water","link":"","normInst":"CSIR-CFTRI"},{"id":129,"product":"Samosa 2.0","category":"Savoury snacks","sheet":"RTE","description":"uses texturized millet protein as a \"meat\" filling,","target":"High-protein nutrition, cholesterol-free alternative","tg":"general populations, vegetarian/ vegan","institute":"IIT, KGP","personnel":"","link":"","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":130,"product":"Multigrain Nachos","category":"Savoury snacks","sheet":"RTE","description":"","target":"healthy alternatives","tg":"General population","institute":"NIFTEMK","personnel":"PI: Dr. Barjindar Pal Kaur; Co-PIs: Dr. Rakhi Singh, Dr. S. Thangalakshmi","link":"","normInst":"NIFTEMK"},{"id":131,"product":"Linseed Fyrum","category":"Savoury snacks","sheet":"RTE","description":"","target":"healthy alternatives, Omega-3 enrichment, heart health","tg":"General population","institute":"NIFTEMK","personnel":"PI: Dr. Rajni Chopra","link":"","normInst":"NIFTEMK"},{"id":132,"product":"Ready to eat low fat flaked spicy Maize/ Corn-snacks","category":"Savoury snacks","sheet":"RTE","description":"","target":"healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Ready to eat low fat flaked spicy Maize/ Corn-snacks","normInst":"CSIR-CFTRI"},{"id":133,"product":"Snacks - Low fat high protein snack food","category":"Savoury snacks","sheet":"RTE","description":"Lo-Cal Snack (khara sev) provides 24 gm protein and 11 gm fat per 100 g product 390 kcal energy as compared to deep fat fried snack containing 38 – 42% fat, 8 –10% protein and 550 kcal. Bengal gram flour. Rice flour, Vanaspathi, Full fat soy flour, Chilli powder, Ajowan seeds, Salt, Baking powder etc.","target":"Protein enrichment, reduced-fat nutrition","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Snacks - Low fat high protein snack food","normInst":"CSIR-CFTRI"},{"id":134,"product":"Composite lentil chips","category":"Savoury snacks","sheet":"RTE","description":"","target":"healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Composite lentil chips","normInst":"CSIR-CFTRI"},{"id":135,"product":"Multigrain based fortified snack","category":"Savoury snacks","sheet":"RTE","description":"","target":"healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Multigrain based fortified snack","normInst":"CSIR-CFTRI"},{"id":136,"product":"Expanded Horse gram","category":"Savoury snacks","sheet":"RTE","description":"","target":"healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Expanded Horse gram","normInst":"CSIR-CFTRI"},{"id":137,"product":"KHAKRA – RTE Convenience Food","category":"Savoury snacks","sheet":"RTE","description":"","target":"","tg":"","institute":"CSIR-CFTRI","personnel":"","link":"KHAKRA – RTE Convenience Food","normInst":"CSIR-CFTRI"},{"id":138,"product":"Puffed moth bean based sweet and savoury snacks","category":"Savoury snacks","sheet":"RTE","description":"","target":"healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Puffed moth bean based sweet and savoury snacks","normInst":"CSIR-CFTRI"},{"id":139,"product":"Mothbean Dhal Puff","category":"Savoury snacks","sheet":"RTE","description":"","target":"healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Mothbean Dhal Puff","normInst":"CSIR-CFTRI"},{"id":140,"product":"Sorghum‐and chickpea‐based ready‐to‐eat extrudate flakes: quality attributes and in vitro digestibility.","category":"Savoury snacks","sheet":"RTE","description":"","target":"Protein, fiber, improved digestibility healthy alternatives","tg":"General population","institute":"PAU","personnel":"Kaur, J., Singh, B. Dhull, S.B. Singh, A. and Purewal, S.S. (2023).","link":"Sorghum‐ and Chickpea‐Based Ready‐to‐Eat Extrudate Flakes: Quality Attributes and In Vitro Digestibility - Kaur - 2023 - Journal of Food Processing and Preservation - Wiley Online Library","normInst":"PAU"},{"id":141,"product":"Enrichment of RTE snack (Bhujia) with Tomato pomace powder as a functional ingredient.","category":"Savoury snacks","sheet":"RTE","description":"It was found that its addition up to 5%,  to be a rich source of protein (16.52%), fat (20.8%), fiber \n(3.40%), antioxidant activity (38.5%) and an energy value of 485.32 kcal/100g.","target":"Healthy alternatives with Antioxidant enrichment","tg":"General population","institute":"PAU","personnel":"Rehal, J. and Kaur, A. (2023).","link":"Enrichment of RTE snack (Bhujia) with Tomato pomace powder as a functional ingredient","normInst":"PAU"},{"id":142,"product":"Nutritional improvement of Bhujia by incorporating coloured bell peppers.","category":"Savoury snacks","sheet":"RTE","description":"Total phenols of developed bhujia increased by approximately 11% and antioxidant activity was found 3.5 times as compared to control.","target":"Healthy alternatives with Antioxidant enrichment","tg":"General population","institute":"PAU","personnel":"Kaur N, Aggarwal P, Kaur N and Kaur S (2022)","link":"Nutritional improvement of bhujia by incorporating colored bell peppers - Kaur - 2022 - Journal of Food Processing and Preservation - Wiley Online Library","normInst":"PAU"},{"id":143,"product":"Milk Protein-enriched Bajra Snacks","category":"Savoury snacks","sheet":"RTE","description":"","target":"healthy alternatives with high protein","tg":"General population, vegetarians","institute":"NDRI, Dairy Technology","personnel":"Ashish Kumar Singh, P.N. Raju, Sanket Borad and R.R.B. Singh","link":"","normInst":"NDRI / ICAR-NDRI"},{"id":144,"product":"DEVELOPMENT OF IRON FORTIFIED CHOCOLATE FLAVORED RICE FLAKES","category":"Savoury snacks","sheet":"RTE","description":"rice flakes samples were prepared with fortificant ferrous fumarate","target":"healthy alternatives with iron fortification","tg":"General population","institute":"NIFTENT","personnel":"Dr. M. Durgadevi","link":"1annual_report_2015-16-ilovepdf-compressed.pdf","normInst":"NIFTEMT"},{"id":145,"product":"Extrudate snacks from rice flour and oyster mushroom powder: Physico-chemical and functional properties characterization and storability evaluation","category":"Savoury snacks","sheet":"RTE","description":"","target":"healthy alternatives & Protein and antioxidant enrichment","tg":"General population, vegetarians","institute":"OUAT","personnel":"Anjali Sudhakar, Sanjay Kuma Dash, Lalit M. Bal, Nihar R. Sahoo","link":"https://www.researchgate.net/publication/354639593_Extrudate_snacks_from_rice_flour_and_oyster_mushroom_powder_Physico-chemical_and_functional_properties_characterization_and_storability_evaluation","normInst":"OUAT"},{"id":146,"product":"Cereals flakes rice","category":"Savoury snacks","sheet":"RTE","description":"","target":"healthy alternatives","tg":"General population","institute":"CSIR- CFTRI","personnel":"","link":"","normInst":"CSIR-CFTRI"},{"id":147,"product":"Effect of extrusion conditions and honey on functionality and bioactive composition of whole wheat flour-based expanded snacks.","category":"Savoury snacks","sheet":"RTE","description":"","target":"healthy alternatives","tg":"General population","institute":"PAU","personnel":"Bobade H, Singh A, Sharma S, Gupta A and Singh B (2022)","link":"Effect of extrusion conditions and honey on functionality and bioactive composition of whole wheat flour‐based expanded snacks - Bobade - 2022 - Journal of Food Processing and Preservation - Wiley Online Library","normInst":"PAU"},{"id":148,"product":"Physicochemical and sensory properties of corn grits and pineapple stem starch‐based extruded snacks enriched with oyster mushroom powder","category":"Savoury snacks","sheet":"RTE","description":"","target":"healthy alternatives with Protein and antioxidant enrichment","tg":"General population, vegetarians","institute":"https://www.researchgate.net/publication/367241825_Physicochemical_and_sensory_properties_of_corn_grits_and_pineapple_stem_starch-based_extruded_snacks_enriched_with_oyster_mushroom_powder","personnel":"","link":"","normInst":"Other / Collaborative"},{"id":149,"product":"Extrusion of fermented rice-black gram flour for development of functional snacks: Characterization, optimization and sensory analysis.","category":"Savoury snacks","sheet":"RTE","description":"","target":"healthy alternatives with Improved digestibility, gut health","tg":"General population","institute":"IIT, KGP","personnel":"P Srinivasa Rao","link":"","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":150,"product":"Flaking of foxtail millet","category":"Savoury snacks","sheet":"RTE","description":"","target":"healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Flaking of foxtail millet","normInst":"CSIR-CFTRI"},{"id":151,"product":"Extruded Product Technologies– Millet Puffs, Dal Puffs, Multigrain Puffs, Sweet Potato Puffs & Nachos","category":"Savoury snacks","sheet":"RTE","description":"","target":"healthy alternatives","tg":"General population","institute":"NIFTEMK- Proteogenixx Lifescience Pvt. Ltd, New Delhi","personnel":"","link":"","normInst":"NIFTEMK"},{"id":152,"product":"Effect of extrusion processing on techno‐functional properties, textural properties, antioxidant activities, in vitro nutrient digestibility and glycemic index of sorghum–chickpea‐based extruded snacks.","category":"Savoury snacks","sheet":"RTE","description":"","target":"healthy alternatives","tg":"General population","institute":"","personnel":"PAU","link":"Kaur, J., Singh, B. Singh, A. Sharma, S. and Kidwai, M.K. (2023).","normInst":"Other / Collaborative"},{"id":153,"product":"Maize chips","category":"Savoury snacks","sheet":"RTE","description":"","target":"healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Maize chips","normInst":"CSIR-CFTRI"},{"id":154,"product":"Millet Energy Bar","category":"Bar","sheet":"RTE","description":"","target":"healthy alternatives with high energy","tg":"General population","institute":"NIFTEMK","personnel":"PI: Dr. Barjindar Pal Kaur; Co-PIs: Dr. Rakhi Singh, Dr. S. Thangalakshmi","link":"","normInst":"NIFTEMK"},{"id":155,"product":"Protein-Rich Granola Bar (Chocolate)","category":"Bar","sheet":"RTE","description":"","target":"healthy alternatives with high protein","tg":"General population","institute":"NIFTEMK","personnel":"PI: Dr. Prarabdh Badgujar; Co-PI: Ms. Rusaili Jaiswal","link":"","normInst":"NIFTEMK"},{"id":156,"product":"Protein-Rich Granola Bar (Vanilla)","category":"Bar","sheet":"RTE","description":"","target":"healthy alternatives with high protein","tg":"General population","institute":"NIFTEMK","personnel":"PI: Dr. Prarabdh Badgujar; Co-PI: Mr. Gajendar Azad","link":"","normInst":"NIFTEMK"},{"id":157,"product":"Banana bar","category":"Bar","sheet":"RTE","description":"","target":"healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Banana bar","normInst":"CSIR-CFTRI"},{"id":158,"product":"Multigrain cereal-legume bar & puffed rice bar","category":"Bar","sheet":"RTE","description":"","target":"healthy alternatives with high protein","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Multigrain cereal-legume bar & puffed rice bar","normInst":"CSIR-CFTRI"},{"id":159,"product":"Fortified Mango bar","category":"Bar","sheet":"RTE","description":"","target":"healthy alternatives with micronutrients","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Fortified Mango bar","normInst":"CSIR-CFTRI"},{"id":160,"product":"Spirulina-choco bar and spirulina-cereal bar","category":"Bar","sheet":"RTE","description":"","target":"healthy alternatives with high protein","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Spirulina-choco bar and spirulina-cereal bar","normInst":"CSIR-CFTRI"},{"id":161,"product":"Nutritional, bioactive and shelf-life attributes of low-cost composite health bar incorporated with dried jujube (Ziziphusmauritiana cv. Umran) and honey.","category":"Bar","sheet":"RTE","description":"","target":"healthy alternatives with antioxidant support","tg":"General population","institute":"PAU","personnel":"Kaur, J. and Rehal, J. (2023).","link":"(PDF) Nutritional, bioactive and shelf-life attributes of low-cost composite health bar incorporated with dried jujube (Ziziphus mauritiana cv. Umran) and honey","normInst":"PAU"},{"id":162,"product":"Cereal bar functionalised with non-conventional alfalfa and dhaincha protein isolates: Quality characteristics, nutritional composition and antioxidant activity.","category":"Bar","sheet":"RTE","description":"protein-rich cereal bars were developed using non-conventional protein isolates (alfalfa and dhiancha (API & DPI) for the population celiac and other food protein allergies who cant eat conventional protein sources like gluten, soy, dairy proteins, and nuts","target":"healthy alternatives with high protein","tg":"General population, persons with celiac diseases","institute":"PAU","personnel":"Sahni P, Sharma S, Singh B and Bobade H (2022)","link":"Cereal bar functionalised with non-conventional alfalfa and dhaincha protein isolates: quality characteristics, nutritional composition and antioxidant activity - PMC","normInst":"PAU"},{"id":163,"product":"Probiotic-GABA enriched nutri-bar","category":"Bar","sheet":"RTE","description":"gut-brain axis support, containing the probiotic strain Lactococcus lactis SKL 13 and $\\gamma$-aminobutyric acid (GABA)","target":"healthy alternatives with Gut & cognitive health","tg":"General population, geriatric group","institute":"IIT, KGP & Moodies - Food and Beverage Innovation Hub (M-FBIH)","personnel":"PI: H.N Mishra","link":"","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":164,"product":"Protein & Fiber Rich Granola Bar","category":"Bar","sheet":"RTE","description":"","target":"healthy alternatives with protein and fiber boost","tg":"General population","institute":"NIFTEMK - Shri Sakhi Food Enterprise LLP, Maharashtra","personnel":"","link":"","normInst":"NIFTEMK"},{"id":165,"product":"DEVELOPMENT OF GARCINIA CAMBOGIA ENRICHED NUTRI BITE FOR THE MANAGEMENT OF PCOS","category":"Bar","sheet":"RTE","description":"","target":"healthy alternatives for females with metablic disorders like PCOS","tg":"Women with PCOS","institute":"MCC, Bangalore","personnel":"Fatimah Fairoz Ahmed1","link":"","normInst":"MCC Bangalore"},{"id":166,"product":"Iron supplement bar: GudNeSs","category":"Bar","sheet":"RTE","description":"","target":"healthy alternatives with Anemia prevention","tg":"Children, adolescent girls, women","institute":"Let's Be Well Red (LBWR)","personnel":"","link":"https://www.sciencedirect.com/science/article/pii/S0002916522048109?via%3Dihub","normInst":"Let's Be Well Red (LBWR)"},{"id":167,"product":"Development of resistant starch rich gluten free bars as functional food for celiac disease patients","category":"Bar","sheet":"RTE","description":"Foxtail millet starch prepared and resistant starch isolated, gluten free cereal bars were prepared using 5 and 10 % of RS3, RS4 & RS5. Cereal bars with 5% RS content was well accepted by the sensory panel and is rich in protein, calcium, iron and resistant starch content.","target":"healthy alternatives, nutrient rich, Gut health & glycemic control","tg":"Groups with Celiac patients, diabetics","institute":"NIFTEMT","personnel":"Dr. A. Surendra Babu,PDF","link":"http://www.niftem-t.ac.in/RS-Doc/GAP-032--Development%20of%20resistant%20starch%20rich%20gluten%20free-DrSurendraBabu.pdf","normInst":"NIFTEMT"},{"id":168,"product":"Nutrient selection and optimization to formulate a nutrient bar stable on storage and specific to women at risk of osteoporosis.","category":"Bar","sheet":"RTE","description":"cereal-mix of brown rice, oats and corn flakes, defatted soy flour, dried fruit mix of figs, dates and golden raisins, flaxseeds, two herbs namely dandelion leaves (Taraxicum officinale) and basil (Ocimum basilicum), honey and rice bran oil","target":"Bone health","tg":"Women at risk of osteoporosis","institute":"PAU","personnel":"Munshi, R., Kochhar, A. and Kaur, A. (2020).","link":"Nutrient selection and optimization to formulate a nutrient bar stable on storage and specific to women at risk of osteoporosis | Journal of Food Science and Technology | Springer Nature Link","normInst":"PAU"},{"id":169,"product":"Malting and Physico-chemical analysis of millets and development of millet malt based value added products (Fruit flavoured malt pre-mix and nutri bar)","category":"Bar","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"","personnel":"NIFTEMK","link":"Dr. Tanya Luva Swer, Dr. Shumaila Jan, Dr. Syed Mansha Rafiq","normInst":"Other / Collaborative"},{"id":170,"product":"Fruit spreads","category":"Confectioneries","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"CSIR- CFTRI","personnel":"","link":"","normInst":"CSIR-CFTRI"},{"id":171,"product":"Amla spread","category":"Confectioneries","sheet":"RTE","description":"","target":"Healthy alternatives with Vitamin C enrichment, immune support","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Amla spread","normInst":"CSIR-CFTRI"},{"id":172,"product":"Amla paste","category":"Confectioneries","sheet":"RTE","description":"","target":"Healthy alternatives with Vitamin C enrichment, immune support","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Amla paste","normInst":"CSIR-CFTRI"},{"id":173,"product":"Vitamin D candies","category":"Confectioneries","sheet":"RTE","description":"","target":"Healthy alternatives with Vitamin D supplementation","tg":"General population","institute":"NIFTEMK","personnel":"","link":"","normInst":"NIFTEMK"},{"id":174,"product":"Amla candies","category":"Confectioneries","sheet":"RTE","description":"","target":"Healthy alternatives with Vitamin C enrichment, immune support","tg":"General population","institute":"CSIR- CFTRI","personnel":"","link":"","normInst":"CSIR-CFTRI"},{"id":175,"product":"Cashew apple candy","category":"Confectioneries","sheet":"RTE","description":"","target":"Healthy alternatives with Antioxidant and vitamin C support","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Cashew apple candy","normInst":"CSIR-CFTRI"},{"id":176,"product":"Tuti-fruiti","category":"Confectioneries","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Tuti-fruiti","normInst":"CSIR-CFTRI"},{"id":177,"product":"Swallow root candy","category":"Confectioneries","sheet":"RTE","description":"","target":"Healthy alternatives with Herbal wellness","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Swallow root candy","normInst":"CSIR-CFTRI"},{"id":178,"product":"Value added products from Figs (jam and bread spread)","category":"Confectioneries","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Value added products from Figs","normInst":"CSIR-CFTRI"},{"id":179,"product":"Moringa Chikki","category":"Confectioneries","sheet":"RTE","description":"","target":"Healthy alternatives with Protein and micronutrient enrichment","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Moringa Chikki","normInst":"CSIR-CFTRI"},{"id":180,"product":"Chikki Nutra chikki","category":"Confectioneries","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Chikki Nutra chikki","normInst":"CSIR-CFTRI"},{"id":181,"product":"Protein, vitamin and mineral fortified Chikki","category":"Confectioneries","sheet":"RTE","description":"","target":"Healthy alternatives with Protein and micronutrient fortification","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Protein, vitamin and mineral fortified Chikki","normInst":"CSIR-CFTRI"},{"id":182,"product":"Nutra Chikki With Added Spiruluna","category":"Confectioneries","sheet":"RTE","description":"","target":"Healthy alternatives with Protein, micronutrient and antioxidant enrichment","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Nutra Chikki With Added Spiruluna","normInst":"CSIR-CFTRI"},{"id":183,"product":"Sugarcane Juice Spread","category":"Confectioneries","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Sugarcane Juice Spread","normInst":"CSIR-CFTRI"},{"id":184,"product":"Tamarind candy","category":"Confectioneries","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Tamarind candy","normInst":"CSIR-CFTRI"},{"id":185,"product":"Tamarind: juice concentrate & powder","category":"Confectioneries","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Tamarind: juice concentrate & powder","normInst":"CSIR-CFTRI"},{"id":186,"product":"Value added products from custard apple","category":"Confectioneries","sheet":"RTE","description":"beverage and jelly","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"Madhuresh Dwivedi","link":"","normInst":"CSIR-CFTRI"},{"id":187,"product":"Coconut spreadbased on mature coconut water concentrate & coconut fiber","category":"Confectioneries","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Coconut spreadbased on mature coconut water concentrate & coconut fiber","normInst":"CSIR-CFTRI"},{"id":188,"product":"Millet-Milk nutrimix","category":"MILK MIX","sheet":"RTE","description":"","target":"Balanced nutrition, growth and development, protein and micronutrient enrichment","tg":"Children, general population","institute":"ICAR-NDRI","personnel":"Ashish Kumar Singh, P.N. Raju, Amol Sahare, D.N. Yadav, Sumit Arora","link":"","normInst":"NDRI / ICAR-NDRI"},{"id":189,"product":"Rice milk mix","category":"MILK MIX","sheet":"RTE","description":"","target":"Balanced nutrition, growth and development, protein and micronutrient enrichment","tg":"Children, general population","institute":"CSIR-CFTRI","personnel":"","link":"","normInst":"CSIR-CFTRI"},{"id":190,"product":"Mc D multi millet buns","category":"Backery products","sheet":"RTE","description":"five different millets (3 major and 2 minor millets) — Bajra, Ragi, Jowar, Proso, and Kodo. These millets make up 22% of the bun’s composition","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI & McD","personnel":"","link":"Home Page - multi-millet-bun - McDonald's India | McDonald's Blog","normInst":"CSIR-CFTRI"},{"id":191,"product":"Composite ragi bread","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives, Calcium enrichment","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"","normInst":"CSIR-CFTRI"},{"id":192,"product":"A Manufacturing Process for Multigrain Waffle","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"A Manufacturing Process for Multigrain Waffle","normInst":"CSIR-CFTRI"},{"id":193,"product":"Production Of Ragi Biscuits","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives, Calcium enrichment","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Production Of Ragi Biscuits","normInst":"CSIR-CFTRI"},{"id":194,"product":"A Manufacturing Process for Multigrain Waffle","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"A Manufacturing Process for Multigrain Waffle","normInst":"CSIR-CFTRI"},{"id":195,"product":"Multigrain Nutri Cookies","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Multigrain Nutri Cookies","normInst":"CSIR-CFTRI"},{"id":196,"product":"Composite Bajra Bread","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Composite Bajra Bread","normInst":"CSIR-CFTRI"},{"id":197,"product":"Development of millet based noodles, mixes and cookies","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"NIFTEMT","personnel":"Dr. M. Durga Devi","link":"Sponsored Research Project (SRP)","normInst":"NIFTEMT"},{"id":198,"product":"Composite Bajra Bread","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Composite Bajra Bread","normInst":"CSIR-CFTRI"},{"id":199,"product":"Multigrain Pizza Base","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"https://cftri.res.in/technologies/BP/BP-MPB.pdf","normInst":"CSIR-CFTRI"},{"id":200,"product":"biscuits prepared with Malted Green Gram","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"NIFTEMK","personnel":"Dr. Rajni Chopra","link":"","normInst":"NIFTEMK"},{"id":201,"product":"Carrot Biscuits","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"NIFTEMK","personnel":"Dr. Komal Chauhan","link":"","normInst":"NIFTEMK"},{"id":202,"product":"Lactation Cookies","category":"Backery products","sheet":"RTE","description":"","target":"Lactation support","tg":"Lactating mothers","institute":"NIFTEMK","personnel":"Dr. Komal Chauhan","link":"","normInst":"NIFTEMK"},{"id":203,"product":"Chavyadi Sakti Crackers","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"NIFTEMK","personnel":"PI: Dr. Komal Chauhan; Co-PI: Dr. Shivkumar S. Harti","link":"","normInst":"NIFTEMK"},{"id":204,"product":"Sattu Cookies","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives with Protein and fiber enrichment","tg":"General population","institute":"NIFTEMK","personnel":"PI: Er. Anand Kishore; Co-PI: Dr. Nitin Kumar","link":"","normInst":"NIFTEMK"},{"id":205,"product":"Multigrain Muffin","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"NIFTEMK","personnel":"PI: Er. Anand Kishore; Co-PI: Dr. Nitin Kumar","link":"","normInst":"NIFTEMK"},{"id":206,"product":"Millet-Based Multigrain Cookies","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"NIFTEMK","personnel":"PI: Er. Anand Kishore","link":"","normInst":"NIFTEMK"},{"id":207,"product":"Linseed Cookies","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives with Omega-3 enrichment","tg":"General population","institute":"NIFTEMK","personnel":"PI: Dr. Rajni Chopra","link":"","normInst":"NIFTEMK"},{"id":208,"product":"Sugar free biscuits","category":"Backery products","sheet":"RTE","description":"","target":"Glycemic control, sugar reduction","tg":"General population, Diabetics","institute":"CSIR-CFTRI","personnel":"","link":"https://cftri.res.in/technologies/BP/sfb.pdf","normInst":"CSIR-CFTRI"},{"id":209,"product":"Sugar free cupcake","category":"Backery products","sheet":"RTE","description":"","target":"Glycemic control, sugar reduction","tg":"General population, Diabetics","institute":"CSIR-CFTRI","personnel":"","link":"https://cftri.res.in/technologies/BP/sfcc.pdf","normInst":"CSIR-CFTRI"},{"id":210,"product":"Compposite Ragi Rusk","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"https://cftri.res.in/technologies/BP/crr.pdf","normInst":"CSIR-CFTRI"},{"id":211,"product":"Sugar free rusk","category":"Backery products","sheet":"RTE","description":"","target":"Glycemic control, sugar reduction","tg":"General population, Diabetics","institute":"CSIR-CFTRI","personnel":"","link":"https://cftri.res.in/technologies/BP/sfr.pdf","normInst":"CSIR-CFTRI"},{"id":212,"product":"High Protein rusk","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives enriched with protein","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"https://cftri.res.in/technologies/BP/hpr.pdf","normInst":"CSIR-CFTRI"},{"id":213,"product":"Sugar free cake rusk","category":"Backery products","sheet":"RTE","description":"","target":"Glycemic control, sugar reduction","tg":"General population, Diabetics","institute":"CSIR-CFTRI","personnel":"","link":"https://cftri.res.in/technologies/BP/sfc.pdf","normInst":"CSIR-CFTRI"},{"id":214,"product":"Sugar free bread","category":"Backery products","sheet":"RTE","description":"","target":"Glycemic control, sugar reduction","tg":"General population, Diabetics","institute":"CSIR-CFTRI","personnel":"","link":"https://cftri.res.in/technologies/BP/sfbr.pdf","normInst":"CSIR-CFTRI"},{"id":215,"product":"High Protein biscuits","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives enriched with protein","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"https://cftri.res.in/technologies/BP/hpb.pdf","normInst":"CSIR-CFTRI"},{"id":216,"product":"Mutigrain bread","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"https://cftri.res.in/technologies/BP/mb.pdf","normInst":"CSIR-CFTRI"},{"id":217,"product":"Baked savory snacks","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Baked savory snacks","normInst":"CSIR-CFTRI"},{"id":218,"product":"Fiber Enriched Rusk","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives along with fiber","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Fiber Enriched Rusk","normInst":"CSIR-CFTRI"},{"id":219,"product":"Fruit jam slices","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Fruit jam slices","normInst":"CSIR-CFTRI"},{"id":220,"product":"Onion flavoured biscuit","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Onion flavoured biscuit","normInst":"CSIR-CFTRI"},{"id":221,"product":"3D Printing of Gluten Free Cookies","category":"Backery products","sheet":"RTE","description":"","target":"Gluten-free alternative","tg":"Individuals with celiac disease","institute":"NIFTEMK","personnel":"Er. S. Thangalakshmi, Dr. Vinkel Arora, Dr. Rakhi Singh, Dr. Barjinder Pal Kaur","link":"","normInst":"NIFTEMK"},{"id":222,"product":"Pigmented sweetened rose petal crush enriched multi-millet cookies: Investigating the physical properties, phytochemistry, molecular and structural transformations.","category":"Backery products","sheet":"RTE","description":"","target":"Antioxidant support, millet nutrition","tg":"General population","institute":"PAU","personnel":"Dubey, R. K., Sharma, R., Bhandari, M., Jhans, B., Singh, J. and Bobade, H. (2024)","link":"Pigmented sweetened rose petal crush enriched multi-millet cookies: investigating the physical properties, phytochemistry, molecular and structural transformations | Pigment & Resin Technology | Emerald Publishing","normInst":"PAU"},{"id":223,"product":"Iron-Fortified Biscuits from a Composite Dairy-Cereal Mix","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives enriched with iron","tg":"General population","institute":"ICAR-NDRI","personnel":"Devang Jani, KS Gayathry, Latha Sabikhi, A.K. Singh","link":"","normInst":"NDRI / ICAR-NDRI"},{"id":224,"product":"Protein enriched buns","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives enriched with protein","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"","normInst":"CSIR-CFTRI"},{"id":225,"product":"Protein plus slice","category":"Backery products","sheet":"RTE","description":"soy, pea, and whey protein and are 100% vegetarian. with no preservatives, artificial colors, onion, or garlic added.","target":"Healthy alternatives enriched with protein","tg":"General population","institute":"CSIR-CFTRI & McD","personnel":"","link":"","normInst":"CSIR-CFTRI"},{"id":226,"product":"High protein Iron fortified Bajra Biscuits","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives enriched with protein & iron","tg":"General population","institute":"NDRI, Dairy Technology","personnel":"Latha Sabikhi, Ashish Kumar Singh, Devang Jani, Gayatri and Sumit Arora","link":"","normInst":"NDRI / ICAR-NDRI"},{"id":227,"product":"Fiber Enriched Rusk","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives with dietary fiber","tg":"General population","institute":"CSIR-CFTRI","personnel":"Fiber Enriched Rusk","link":"","normInst":"CSIR-CFTRI"},{"id":228,"product":"Sugar free biscuits","category":"Backery products","sheet":"RTE","description":"","target":"Glycemic control, sugar reduction","tg":"General population, Diabetics","institute":"CSIR-CFTRI","personnel":"","link":"https://cftri.res.in/technologies/BP/sfb.pdf","normInst":"CSIR-CFTRI"},{"id":229,"product":"Sugar free cupcake","category":"Backery products","sheet":"RTE","description":"","target":"Glycemic control, sugar reduction","tg":"General population, Diabetics","institute":"CSIR-CFTRI","personnel":"","link":"https://cftri.res.in/technologies/BP/sfcc.pdf","normInst":"CSIR-CFTRI"},{"id":230,"product":"Sugar free rusk","category":"Backery products","sheet":"RTE","description":"","target":"Glycemic control, sugar reduction","tg":"General population, Diabetics","institute":"CSIR-CFTRI","personnel":"","link":"https://cftri.res.in/technologies/BP/sfr.pdf","normInst":"CSIR-CFTRI"},{"id":231,"product":"Sugar free cake rusk","category":"Backery products","sheet":"RTE","description":"","target":"Glycemic control, sugar reduction","tg":"General population, Diabetics","institute":"CSIR-CFTRI","personnel":"","link":"https://cftri.res.in/technologies/BP/sfc.pdf","normInst":"CSIR-CFTRI"},{"id":232,"product":"Sugar free bread","category":"Backery products","sheet":"RTE","description":"","target":"Glycemic control, sugar reduction","tg":"General population, Diabetics","institute":"CSIR-CFTRI","personnel":"","link":"https://cftri.res.in/technologies/BP/sfbr.pdf","normInst":"CSIR-CFTRI"},{"id":233,"product":"Gluten-free Cookies","category":"Backery products","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"NIFTEMK","personnel":"PI: Dr. Barjindar Pal Kaur; Co-PIs: Dr. Rakhi Singh, Dr. S. Thangalakshmi","link":"","normInst":"NIFTEMK"},{"id":234,"product":"GLUTEN FREE BAKERY PRODUCTS (Cookies & Muffins)","category":"Backery products","sheet":"RTE","description":"","target":"Gluten-free alternative","tg":"Individuals with celiac disease","institute":"CSIR-CFTRI","personnel":"","link":"https://cftri.res.in/technologies/BP/gfb.pdf","normInst":"CSIR-CFTRI"},{"id":235,"product":"Chestnut based gluten free cookies","category":"Backery products","sheet":"RTE","description":"","target":"Gluten-free alternative","tg":"Individuals with celiac disease","institute":"CSIR-CFTRI","personnel":"","link":"","normInst":"CSIR-CFTRI"},{"id":236,"product":"gluten-free muffins prepared from finger millet, germinated black soybean, and kenaf leaves composite flour","category":"Backery products","sheet":"RTE","description":"","target":"Gluten-free alternative","tg":"Individuals with celiac disease","institute":"NIFTEMK","personnel":"Swati Mitharwal, Komal Chauhan","link":"","normInst":"NIFTEMK"},{"id":237,"product":"GLUTEN FREE BAKERY PRODUCTS (Cookies & Muffins)","category":"Backery products","sheet":"RTE","description":"","target":"Gluten-free alternative","tg":"Individuals with celiac disease","institute":"IIT, KGP","personnel":"H.N. Mishra","link":"","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":238,"product":"gluten free rice based bread","category":"Backery products","sheet":"RTE","description":"Patented","target":"Gluten-free alternative","tg":"Individuals with celiac disease","institute":"IIT, KGP","personnel":"H.N. Mishra","link":"","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":239,"product":"Efficacy of Galactagogue Rich Cookies in Initiating or Augmenting the Rate of Maternal Milk Secretion","category":"Backery products","sheet":"RTE","description":"","target":"Lactation support","tg":"Lactating mothers","institute":"NIFTEMK","personnel":"Dr. Komal Chauhan, Dr. Anupama Singh","link":"","normInst":"NIFTEMK"},{"id":240,"product":"Development of Healthy Snacks from Finger Millet (Eleusine Coracana) Malt","category":"Others","sheet":"RTE","description":"","target":"Healthy alternatives with calcium and micronutrient enrichment","tg":"General population","institute":"","personnel":"","link":"NIFTEMK","normInst":"Other / Collaborative"},{"id":241,"product":"Cocoa mass, butter & powder","category":"Others","sheet":"RTE","description":"","target":"Antioxidant support, functional food ingredient","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Cocoa mass, butter & powder","normInst":"CSIR-CFTRI"},{"id":242,"product":"Value Added products from coconut","category":"Others","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Value Added products from coconut","normInst":"CSIR-CFTRI"},{"id":243,"product":"Mangosteen Fruit Products","category":"Others","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Mangosteen Fruit Products","normInst":"CSIR-CFTRI"},{"id":244,"product":"Pear fruit products (Dehy fruit, juice & powder)","category":"Others","sheet":"RTE","description":"","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Pear fruit products (Dehy fruit, juice & powder)","normInst":"CSIR-CFTRI"},{"id":245,"product":"Energy food: new formulation","category":"Others","sheet":"RTE","description":"","target":"Healthy alternatives with Energy supplementation","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Energy food: new formulation","normInst":"CSIR-CFTRI"},{"id":246,"product":"Development and Characterization of Ricotta Cheese based Products","category":"Others","sheet":"RTE","description":"","target":"Healthy alternatives with high-quality protein and calcium","tg":"General population","institute":"NIFTEMK","personnel":"Dr. Syed Mansha Rafiq, Dr. Komal Chauhan","link":"","normInst":"NIFTEMK"},{"id":247,"product":"Low fat synbiotic ice cream","category":"Others","sheet":"RTE","description":"","target":"Healthy alternatives benefitting Gut health, reduced-fat nutrition","tg":"General population","institute":"CSIR - CFTRI","personnel":"","link":"","normInst":"CSIR-CFTRI"},{"id":248,"product":"Probiotic enriched ice cream","category":"Others","sheet":"RTE","description":"The freezing process and the fat/protein matrix of ice cream are actually an excellent environment for preserving live probiotics. The cold puts the bacteria in a dormant state. uses oil powder as a fat replacer","target":"Healthy alternatives with Microbiome support","tg":"General population","institute":"IIT, KGP","personnel":"PI: H.N Mishra & GloballyGI Experiences Private Limited","link":"","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":249,"product":"Development of Low-Cost Nutritious Protein Rich Traditional Food Products from Underutilized Linseed Crop","category":"Others","sheet":"RTE","description":"","target":"Healthy alternatives with Protein enrichment, omega-3 nutrition","tg":"General population","institute":"NIFTEMK","personnel":"Dr. Rajni Chopra, Dr. Komal Chauhan","link":"","normInst":"NIFTEMK"},{"id":250,"product":"Riboflavin (Vitamin B2)-Enriched Probiotic Yogurt","category":"Others","sheet":"RTE","description":"not getting specific data","target":"Healthy alternatives supporting Gut health, vitamin B2 fortification","tg":"General population","institute":"NIFTEMK","personnel":"PI: Dr. Neetu Kumar Taneja","link":"","normInst":"NIFTEMK"},{"id":251,"product":"Riboflavin (B2)-Enriched Probiotic Vegan Mayonnaise","category":"Others","sheet":"RTE","description":"not getting specific data","target":"Healthy alternatives supporting Gut health, vitamin B2 fortification","tg":"General population","institute":"NIFTEMK","personnel":"PI: Dr. Neetu Taneja; Co-PIs: Prof. Komal Chauhan, Ms. Ananya Rana, Mr. Prakash Rai","link":"","normInst":"NIFTEMK"},{"id":252,"product":"Technology of Low-Calorie & Fiber Fortified Misti Dahi","category":"Others","sheet":"RTE","description":"","target":"Healthy alternatives supporting weight management and digestive health","tg":"General population","institute":"ICAR-NDRI","personnel":"P. Narender Raju","link":"","normInst":"NDRI / ICAR-NDRI"},{"id":253,"product":"Bifido curd","category":"Others","sheet":"RTE","description":"","target":"Healthy alternatives supporting Gut health","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Bifido curd","normInst":"CSIR-CFTRI"},{"id":254,"product":"Soya curd","category":"Others","sheet":"RTE","description":"","target":"Healthy alternatives with Plant protein nutrition, gut health","tg":"General population, lactose intolerant individuals","institute":"CSIR-CFTRI","personnel":"","link":"Soya curd","normInst":"CSIR-CFTRI"},{"id":255,"product":"Mycelium Meat Analogue","category":"Meat Analouge","sheet":"RTE","description":"","target":"Sustainable high-protein nutrition, meat replacement","tg":"Vegetarians/vegans, flexitarians, genral populations","institute":"IIT, KGP","personnel":"","link":"https://doi.org/10.3390/foods11162476","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":256,"product":"Low moisture meat analogue","category":"Meat Analouge","sheet":"RTE","description":"Mycelium (specifically from Pleurotus eryngii, the King Oyster mushroom) into a Pea Protein Isolate (PPI) base. 30% (w/w) mycelum to the pea protein","target":"Sustainable high-protein nutrition, meat replacement","tg":"Vegetarians/vegans, flexitarians, genral populations","institute":"IIT, KGP","personnel":"","link":"","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":257,"product":"High moisture meat analogues","category":"Meat Analouge","sheet":"RTE","description":"Porso millet, combined with other plant proteins (like pea or guar germ).","target":"Sustainable high-protein nutrition, meat replacement","tg":"Vegetarians/vegans, flexitarians, genral populations","institute":"NITR","personnel":"Rachna Sehrawat","link":"","normInst":"NITR"},{"id":258,"product":"Technology for the production of vegan meat extender","category":"Meat Analouge","sheet":"RTE","description":"","target":"Sustainable high-protein nutrition, meat replacement","tg":"Vegetarians/vegans, flexitarians, genral populations","institute":"NIFTEMT","personnel":"Dr. Jeyan Arthur Moses (PI)\nDr. V.R. Sinija, (Co-PI)\nDr. V. Hema, (Co-PI)","link":"Sponsored projret","normInst":"NIFTEMT"},{"id":259,"product":"Development of Cold Plasma-Treated Soy Pea Protein Meat Analogues Incorporating Mango Peel Powder as a Texturant by Low-Moisture Extrusion: Evaluation of Rehydration Kinetics and Textural Properties","category":"Meat Analouge","sheet":"RTE","description":"","target":"Sustainable high-protein nutrition, meat replacement","tg":"Vegetarians/vegans, flexitarians, genral populations","institute":"IIT, KGP","personnel":"Prem Prakash Srivastav","link":"","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":260,"product":"Developing a chickpea protein flaxseed oil emulsion gel meat analogue using the freeze-alignment technique","category":"Meat Analouge","sheet":"RTE","description":"","target":"Sustainable high-protein nutrition, meat replacement","tg":"Vegetarians/vegans, flexitarians, genral populations","institute":"IIT, KGP","personnel":"Prem Prakash Srivastav","link":"","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":261,"product":"Development of high moisture meat analogues from the blends of legume & cereal proteins for improved textural & nutritional properties | Request PDF","category":"Meat Analouge","sheet":"RTE","description":"","target":"Sustainable high-protein nutrition, meat replacement","tg":"Vegetarians/vegans, flexitarians, genral populations","institute":"","personnel":"","link":"","normInst":"Other / Collaborative"},{"id":262,"product":"Barley Instant upma, halwa and rava idli mix","category":"Premix products","sheet":"RTC","description":"","target":"healthy alternatives with barley goodness quick meal option","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"https://cftri.res.in/technologies/BP/bim.pdf","normInst":"CSIR-CFTRI"},{"id":263,"product":"Dry mix formulation for millet idli & dosa","category":"Premix products","sheet":"RTC","description":"","target":"healthy alternatives with barley goodness quick meal option","tg":"General population","institute":"NIFTEMT","personnel":"Dr. R. Vidyalakshmi","link":"","normInst":"NIFTEMT"},{"id":264,"product":"Instant Payasam Mix","category":"Premix products","sheet":"RTC","description":"","target":"healthy alternatives with  quick meal option","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"https://cftri.res.in/technologies/BP/ipm.pdf","normInst":"CSIR-CFTRI"},{"id":265,"product":"Soya based instant sambar mix","category":"Premix products","sheet":"RTC","description":"","target":"healthy alternatives with soya protein","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Soya based instant sambar mix","normInst":"CSIR-CFTRI"},{"id":266,"product":"Sweet Potato soup mix","category":"Premix products","sheet":"RTC","description":"","target":"healthy alternatives with quick meal option","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Sweet Potato soup mix","normInst":"CSIR-CFTRI"},{"id":267,"product":"Formulation, quality attributes and storage stability of iron and zinc fortified potato parantha ready-mix.","category":"Premix products","sheet":"RTC","description":"","target":"healthy alternatives with Fe & Zn fortification quick meal option","tg":"General population, Fe, zn deficient group","institute":"PAU","personnel":"Kaul, S., Kaur, K. and Passi, P. (2024).","link":"Formulation, quality attributes and storage stability of iron and zinc fortified potato parantha ready-mix - ScienceDirect","normInst":"PAU"},{"id":268,"product":"Low GI soup mix for diabetics","category":"Premix products","sheet":"RTC","description":"The process developed by CFTRI for the development of low GI soup mix has the ability to reduce basic diabetic parameters. The soup mix can be used as a sort of a meal between meals by reconstituting with hot water and cooking for 2 minutes.","target":"healthy alternatives","tg":"General population, diabetic, prediabetic group","institute":"CSIR - CFTRI","personnel":"","link":"","normInst":"CSIR-CFTRI"},{"id":269,"product":"Banana Malt Ragi Premix","category":"Premix products","sheet":"RTC","description":"","target":"Growth nutrition, energy, calcium and iron supplementation","tg":"General population esprcially children and elderly","institute":"NIFTEMK","personnel":"PI: Dr. Tanya Luva Swer; Co-PIs: Dr. Shumaila Jan, Dr. Mansha Rafiq","link":"","normInst":"NIFTEMK"},{"id":270,"product":"Fortified vermicelli","category":"Pasta/noodles/ vermicelli","sheet":"RTC","description":"","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"https://cftri.res.in/technologies/BP/fpr.pdf","normInst":"CSIR-CFTRI"},{"id":271,"product":"Chocolate Pasta","category":"Pasta/noodles/ vermicelli","sheet":"RTC","description":"","target":"Novel product","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"https://cftri.res.in/technologies/BP/cp.pdf","normInst":"CSIR-CFTRI"},{"id":272,"product":"Multigrain Pasta","category":"Pasta/noodles/ vermicelli","sheet":"RTC","description":"","target":"Healthy alternatives, balanced nutrition","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"Multigrain Pasta","normInst":"CSIR-CFTRI"},{"id":273,"product":"Buckwheat Noodles/Pasta","category":"Pasta/noodles/ vermicelli","sheet":"RTC","description":"","target":"Healthy alternatives","tg":"General population, metabolic health","institute":"CSIR-CFTRI","personnel":"","link":"Buckwheat Noodles/Pasta","normInst":"CSIR-CFTRI"},{"id":274,"product":"Antioxidant-Rich Rice Noodles","category":"Pasta/noodles/ vermicelli","sheet":"RTC","description":"Marjoram (Origanum majorana) added to rice noodles, it significantly increased protein, dietary fibre, calcium, iron. lower cooking time, improved water solubility and acceptable texture. 2–4% MLP found to be best consumer acceptance","target":"Antioxidant support","tg":"General population","institute":"IIT, KGP","personnel":"","link":"https://doi.org/10.3390/foods12051099","normInst":"IIT Kharagpur (IIT-KGP)"},{"id":275,"product":"Multigrain Protein-Enriched Noodles","category":"Pasta/noodles/ vermicelli","sheet":"RTC","description":"","target":"Heathy alternatives with Protein and fiber enrichment","tg":"General population","institute":"NIFTEMK","personnel":"PI: Dr. Rakhi Singh; Co-PIs: Dr. Ashutosh Upadhyay, Dr. Barjindar Pal Kaur","link":"","normInst":"NIFTEMK"},{"id":276,"product":"Microwave-Processed Multigrain Pasta","category":"Pasta/noodles/ vermicelli","sheet":"RTC","description":"","target":"Healthy alternatives","tg":"General population","institute":"NIFTEMK","personnel":"PI: Dr. Rakhi Singh; Co-PIs: Dr. Barjindar Pal Kaur, Dr. S. Thangalakshmi","link":"","normInst":"NIFTEMK"},{"id":277,"product":"Multigrain Pasta","category":"Pasta/noodles/ vermicelli","sheet":"RTC","description":"","target":"Healthy alternatives","tg":"General population","institute":"NIFTEMK","personnel":"PI: Dr. Rakhi Singh; Co-PI: Dr. Barjindar Pal Kaur","link":"","normInst":"NIFTEMK"},{"id":278,"product":"Malted Pearl Millet-Based Noodles","category":"Pasta/noodles/ vermicelli","sheet":"RTC","description":"","target":"Healthy alternatives","tg":"General population","institute":"NIFTEMK","personnel":"PI: Dr. Rakhi Singh; Co-PI: Dr. Sarika Yadav","link":"","normInst":"NIFTEMK"},{"id":279,"product":"Multigrain Pasta using Malted Finger Millet and Lentil Flour","category":"Pasta/noodles/ vermicelli","sheet":"RTC","description":"","target":"Healthy alternatives","tg":"General population","institute":"NIFTEMK","personnel":"PI: Dr. Rakhi Singh; Co-PIs: Dr. Barjindar Pal Kaur, Dr. S. Thangalakshmi","link":"","normInst":"NIFTEMK"},{"id":280,"product":"Development of millet based noodles, mixes and cookies","category":"Pasta/noodles/ vermicelli","sheet":"RTC","description":"","target":"Healthy alternatives","tg":"General population","institute":"","personnel":"","link":"","normInst":"Other / Collaborative"},{"id":281,"product":"Technology of gluten-free pasta from a composite dairy-millet base","category":"Pasta/noodles/ vermicelli","sheet":"RTC","description":"","target":"Gluten-free nutrition","tg":"General population, celiac disease group","institute":"NDRI","personnel":"","link":"","normInst":"NDRI / ICAR-NDRI"},{"id":282,"product":"Legume based pasta","category":"Pasta/noodles/ vermicelli","sheet":"RTC","description":"","target":"Healthy alternatives with protein enrichment","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"https://cftri.res.in/technologies/BP/lbp.pdf","normInst":"CSIR-CFTRI"},{"id":283,"product":"Fortified Whole wheat pasta","category":"Pasta/noodles/ vermicelli","sheet":"RTC","description":"","target":"Healthy alternatives","tg":"General population","institute":"CSIR-CFTRI","personnel":"","link":"https://cftri.res.in/technologies/BP/fwp.pdf","normInst":"CSIR-CFTRI"},{"id":284,"product":"LOW GLYCEMIC INDEX NOODLES","category":"Pasta/noodles/ vermicelli","sheet":"RTC","description":"","target":"Glycemic control","tg":"Diabetics, prediabetics, General population","institute":"CSIR-CFTRI","personnel":"","link":"https://cftri.res.in/technologies/BP/lgi.pdf","normInst":"CSIR-CFTRI"},{"id":285,"product":"Prebiotic noodles","category":"Pasta/noodles/ vermicelli","sheet":"RTC","description":"data unavailable","target":"Healthy alternatives with prebiotics","tg":"General population","institute":"ICMR-NIN","personnel":"","link":"","normInst":"ICMR-NIN"},{"id":286,"product":"Wheatgrass powder enriched functional pasta: Techno‐functional, phytochemical, textural, sensory and structural characterization.","category":"Pasta/noodles/ vermicelli","sheet":"RTC","description":"","target":"Healthy alternatives enriched with antioxidants","tg":"General population","institute":"PAU","personnel":"Bawa K, Brar JK, Singh A, Gupta A, Kaur H, and Bains K (2022)","link":"","normInst":"PAU"},{"id":287,"product":"Technology of gluten-free pasta from a composite dairy-millet base","category":"Pasta/noodles/ vermicelli","sheet":"RTC","description":"","target":"Gluten-free nutrition","tg":"General population, celiac disease group","institute":"NDRI","personnel":"","link":"","normInst":"NDRI / ICAR-NDRI"},{"id":288,"product":"LOW GLYCEMIC INDEX NOODLES","category":"Pasta/noodles/ vermicelli","sheet":"RTC","description":"","target":"Glycemic control","tg":"Diabetics, prediabetics, General population","institute":"CSIR-CFTRI","personnel":"","link":"https://cftri.res.in/technologies/BP/lgi.pdf","normInst":"CSIR-CFTRI"},{"id":289,"product":"Effect of rice, chickpea flour, and mango peel powder on functional, nutritional, structural, and sensory characteristics of gluten-free pasta","category":"Pasta/noodles/ vermicelli","sheet":"RTC","description":"","target":"Gluten-free nutrition, fiber enrichment, antioxidant support","tg":"General population, celiac disease group","institute":"OUAT","personnel":"Homendra Kumar Sahu, Kalpana Rayaguru, Gitanjali Behera, Sanjaya K. Dash","link":"https://www.researchgate.net/publication/387052217_Effect_of_rice_chickpea_flour_and_mango_peel_powder_on_functional_nutritional_structural_and_sensory_characteristics_of_gluten-free_pasta","normInst":"OUAT"}];
+
+function sheetClass(s){
+  if(s==='Functional Ingredients and tech') return 'sb-fi';
+  if(s==='RTD & Beverages') return 'sb-rtd';
+  if(s==='RTE') return 'sb-rte';
+  if(s==='RTC') return 'sb-rtc';
+  return 'sb-fi';
+}
+function sheetLabel(s){
+  const m={'Functional Ingredients and tech':'Func. Ingredients','RTD & Beverages':'RTD & Beverages','RTE':'Ready-to-Eat','RTC':'Ready-to-Cook'};
+  return m[s]||s;
+}
+function cardTopColor(s){
+  if(s==='Functional Ingredients and tech') return '#1A56A4';
+  if(s==='RTD & Beverages') return '#0F7B6C';
+  if(s==='RTE') return '#C0480B';
+  if(s==='RTC') return '#7B4FA6';
+  return '#1A56A4';
+}
+
+let query='', activeSheet='all', activeInst=null, activeCat=null, viewMode='grid';
+
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function highlight(text,q){
+  if(!q||!text) return esc(text||'');
+  const safe=q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  return esc(text).replace(new RegExp('('+safe+')','gi'),'<mark>$1</mark>');
+}
+
+function matchesQuery(d,q){
+  if(!q) return true;
+  const hay=[d.product,d.description,d.target,d.tg,d.institute,d.normInst,d.category,d.sheet,d.personnel,d.link].join(' ').toLowerCase();
+  return q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>hay.includes(w));
+}
+
+function getFiltered(){
+  return DATA.filter(d=>{
+    if(activeSheet!=='all'&&d.sheet!==activeSheet) return false;
+    if(activeInst&&d.normInst!==activeInst) return false;
+    if(activeCat&&d.category!==activeCat) return false;
+    if(!matchesQuery(d,query)) return false;
+    return true;
+  });
+}
+
+function buildSidebar(){
+  const sc={'Functional Ingredients and tech':0,'RTD & Beverages':0,'RTE':0,'RTC':0};
+  DATA.forEach(d=>{if(sc[d.sheet]!==undefined)sc[d.sheet]++;});
+  document.getElementById('b-all').textContent=DATA.length;
+  document.getElementById('b-fi').textContent=sc['Functional Ingredients and tech'];
+  document.getElementById('b-rtd').textContent=sc['RTD & Beverages'];
+  document.getElementById('b-rte').textContent=sc['RTE'];
+  document.getElementById('b-rtc').textContent=sc['RTC'];
+
+  // Institutes deduplicated, sorted by count desc
+  const instMap={};
+  DATA.forEach(d=>{const k=d.normInst||'Other';instMap[k]=(instMap[k]||0)+1;});
+  const sortedInst=Object.entries(instMap).filter(([k])=>k&&k!=='Other / Collaborative').sort((a,b)=>b[1]-a[1]);
+  document.getElementById('inst-filters').innerHTML=sortedInst.map(([k,v])=>
+    `<button class="filter-btn" data-filter="inst" data-value="${esc(k)}"><span class="fname" title="${esc(k)}">${esc(k)}</span><span class="badge">${v}</span></button>`
+  ).join('');
+
+  // Categories A-Z
+  const catMap={};
+  DATA.forEach(d=>{if(d.category)catMap[d.category]=(catMap[d.category]||0)+1;});
+  const sortedCat=Object.entries(catMap).sort((a,b)=>a[0].localeCompare(b[0]));
+  document.getElementById('cat-filters').innerHTML=sortedCat.map(([k,v])=>
+    `<button class="filter-btn" data-filter="cat" data-value="${esc(k)}"><span class="fname" title="${esc(k)}">${esc(k)}</span><span class="badge">${v}</span></button>`
+  ).join('');
+}
+
+function renderCards(items){
+  const q=query;
+  if(!items.length) return `<div class="empty"><div class="empty-icon">🔍</div><h3>No products found</h3><p>Try different search terms or reset your filters to see all 290 products.</p></div>`;
+
+  if(viewMode==='list'){
+    const hdr=`<div class="list-header"><div class="list-header-cell">Product</div><div class="list-header-cell">Category</div><div class="list-header-cell">Institute</div><div class="list-header-cell">Type</div><div class="list-header-cell">Link</div></div>`;
+    return hdr+items.map(d=>{
+      const sc=sheetClass(d.sheet);
+      const hasLink=d.link&&d.link.startsWith('http');
+      return `<div class="list-row" onclick="openModal(${d.id})">
+        <div><div class="list-title">${highlight(d.product,q)}</div><div class="list-sub">${esc((d.target||'').slice(0,75))}</div></div>
+        <div class="list-col">${esc(d.category)}</div>
+        <div class="list-col">${esc(d.normInst||'—')}</div>
+        <div><span class="sheet-badge ${sc}">${sheetLabel(d.sheet).split(' ').slice(-1)[0]}</span></div>
+        <div>${hasLink?`<a class="card-link" href="${esc(d.link)}" onclick="event.stopPropagation()" target="_blank" style="font-size:11px;padding:4px 10px;">View</a>`:''}</div>
+      </div>`;
+    }).join('');
+  }
+
+  return items.map(d=>{
+    const sc=sheetClass(d.sheet);
+    const topColor=cardTopColor(d.sheet);
+    const desc=d.description&&d.description.length>5?d.description:(d.target||'');
+    const hasLink=d.link&&d.link.startsWith('http');
+    const tgShort=(d.tg||'').length>50?d.tg.slice(0,48)+'…':d.tg;
+    const tgtShort=(d.target||'').length>55?d.target.slice(0,53)+'…':d.target;
+    return `<div class="card" onclick="openModal(${d.id})" style="--card-top:${topColor}">
+      <div class="card-header">
+        <div class="card-title">${highlight(d.product,q)}</div>
+        <span class="sheet-badge ${sc}">${sheetLabel(d.sheet)}</span>
+      </div>
+      <div class="card-category">${esc(d.category)}</div>
+      ${desc?`<div class="card-desc">${highlight(desc,q)}</div>`:''}
+      <div class="card-meta">
+        ${tgShort&&tgShort!=='-'?`<span class="meta-tag">👥 ${esc(tgShort)}</span>`:''}
+        ${tgtShort&&tgtShort.length>3?`<span class="meta-tag">🎯 ${esc(tgtShort)}</span>`:''}
+      </div>
+      <div class="card-footer">
+        <div class="card-institute">🏛 <span title="${esc(d.normInst||'')}">${esc(d.normInst||'—')}</span></div>
+        ${hasLink?`<a class="card-link" href="${esc(d.link)}" onclick="event.stopPropagation()" target="_blank">View ↗</a>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function render(){
+  const items=getFiltered();
+  const grid=document.getElementById('results');
+  grid.className=viewMode==='list'?'grid grid-1':'grid grid-3';
+  grid.innerHTML=renderCards(items);
+  document.getElementById('result-num').textContent=items.length;
+  document.getElementById('showing-count').textContent=items.length;
+
+  const af=document.getElementById('active-filters');
+  const tags=[];
+  if(activeSheet!=='all') tags.push(`<span class="af-tag">📋 ${esc(sheetLabel(activeSheet))} <button onclick="setSheet('all')">✕</button></span>`);
+  if(activeInst) tags.push(`<span class="af-tag">🏛 ${esc(activeInst)} <button onclick="setInst(null)">✕</button></span>`);
+  if(activeCat) tags.push(`<span class="af-tag">🏷 ${esc(activeCat)} <button onclick="setCat(null)">✕</button></span>`);
+  af.innerHTML=tags.join('');
+  document.getElementById('clear-all').style.display=(activeSheet!=='all'||activeInst||activeCat)?'block':'none';
+
+  document.querySelectorAll('.filter-btn[data-filter="sheet"]').forEach(b=>b.classList.toggle('active',b.dataset.value===activeSheet));
+  document.querySelectorAll('.filter-btn[data-filter="inst"]').forEach(b=>b.classList.toggle('active',b.dataset.value===activeInst));
+  document.querySelectorAll('.filter-btn[data-filter="cat"]').forEach(b=>b.classList.toggle('active',b.dataset.value===activeCat));
+}
+
+window.setSheet=v=>{activeSheet=v;render();};
+window.setInst=v=>{activeInst=v;render();};
+window.setCat=v=>{activeCat=v;render();};
+
+function openModal(id){
+  const d=DATA.find(x=>x.id===id);
+  if(!d) return;
+  const sc=sheetClass(d.sheet);
+  document.getElementById('modal-badges').innerHTML=`<span class="sheet-badge ${sc}">${sheetLabel(d.sheet)}</span> <span style="margin-left:8px;font-size:12px;color:var(--text3);font-weight:700;">${esc(d.category)}</span>`;
+  document.getElementById('modal-title').textContent=d.product;
+  const rows=[
+    ['Product',d.product],
+    ['Category',d.category],
+    ['Product Type',sheetLabel(d.sheet)],
+    ['Description',d.description],
+    ['Target / Benefits',d.target],
+    ['Target Group',d.tg],
+    ['Institute',d.institute],
+    ['Personnel / Details',d.personnel],
+    ['Reference / Link',d.link],
+  ];
+  document.getElementById('modal-body').innerHTML=rows.filter(([,v])=>v&&String(v).trim()&&v!=='-').map(([k,v])=>{
+    let val=esc(v);
+    if(String(v).startsWith('http')) val=`<a href="${esc(v)}" target="_blank">${esc(v)}</a>`;
+    return `<div class="detail-row"><div class="detail-key">${k}</div><div class="detail-val">${val}</div></div>`;
+  }).join('');
+  document.getElementById('modal-overlay').classList.add('open');
+}
+window.openModal=openModal;
+
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open');}
+document.getElementById('modal-close').addEventListener('click',closeModal);
+document.getElementById('modal-overlay').addEventListener('click',e=>{if(e.target.id==='modal-overlay')closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+document.getElementById('main-search').addEventListener('input',e=>{
+  query=e.target.value;
+  document.getElementById('search-clear').style.display=query?'block':'none';
+  render();
+});
+document.getElementById('search-clear').addEventListener('click',()=>{
+  query='';document.getElementById('main-search').value='';
+  document.getElementById('search-clear').style.display='none';render();
+});
+
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('.filter-btn');
+  if(!btn) return;
+  const f=btn.dataset.filter,v=btn.dataset.value;
+  if(f==='sheet') activeSheet=v;
+  else if(f==='inst') activeInst=activeInst===v?null:v;
+  else if(f==='cat') activeCat=activeCat===v?null:v;
+  render();
+});
+
+document.getElementById('clear-all').addEventListener('click',()=>{activeSheet='all';activeInst=null;activeCat=null;render();});
+document.getElementById('view-grid').addEventListener('click',()=>{viewMode='grid';document.getElementById('view-grid').classList.add('active');document.getElementById('view-list').classList.remove('active');render();});
+document.getElementById('view-list').addEventListener('click',()=>{viewMode='list';document.getElementById('view-list').classList.add('active');document.getElementById('view-grid').classList.remove('active');render();});
+
+buildSidebar();
+render();
+</script>
+</body>
+</html>
